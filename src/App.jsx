@@ -12,6 +12,7 @@ const LogKaro = lazy(() => import('./pages/LogKaro'));
 const Services = lazy(() => import('./pages/Services'));
 const About = lazy(() => import('./pages/About'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
+const WebsiteShowcase = lazy(() => import('./pages/WebsiteShowcase'));
 const Blog = lazy(() => import('./pages/Blog'));
 const Contact = lazy(() => import('./pages/Contact'));
 const WebDevelopment = lazy(() => import('./pages/WebDevelopment'));
@@ -49,6 +50,7 @@ function App() {
             <Route path="/services/:id" element={<ServiceDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/websites" element={<WebsiteShowcase />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/knowledge-base" element={<KnowledgeBase />} />
             <Route path="/knowledge-base/logkaro-fleet-management" element={<LogKaroGuide />} />

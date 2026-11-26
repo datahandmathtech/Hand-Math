@@ -99,11 +99,13 @@ const Navbar = () => {
         cta: 'View Portfolio'
       },
       items: [
+        { name: '3D & Brand Websites (10 Slots)', path: '/websites', icon: Sparkles, desc: "Live 3D websites like Indra's Delicacy." },
         { name: 'Logistics Tech', path: '/portfolio?filter=logistics', icon: Truck, desc: 'Transforming fleet operations.' },
         { name: 'Enterprise ERP', path: '/portfolio?filter=erp', icon: Package, desc: 'Complex system integrations.' },
         { name: 'FinTech Solutions', path: '/portfolio?filter=fintech', icon: Receipt, desc: 'Secure financial platforms.' },
       ]
     },
+    { name: 'Websites', path: '/websites', badge: 'LIVE' },
     { name: 'Knowledge Base', path: '/knowledge-base' },
     { name: 'Contact Us', path: '/contact' },
   ];
@@ -153,13 +155,18 @@ const Navbar = () => {
               <RouterLink
                 to={link.path || '#'}
                 className={cn(
-                  "relative px-4 py-2 text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 rounded-full rounded-2xl",
+                  "relative px-3.5 py-2 text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 rounded-full whitespace-nowrap",
                   location.pathname === link.path || (link.isDropdown && activeDropdown === link.name) 
                     ? "text-navy bg-white shadow-sm" 
                     : "text-navy/70 hover:text-navy hover:bg-black/5"
                 )}
               >
                 {link.name}
+                {link.badge && (
+                  <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-emerald-700 uppercase">
+                    {link.badge}
+                  </span>
+                )}
                 {link.isDropdown && (
                   <ChevronDown size={14} className={cn("transition-transform duration-300 opacity-60", activeDropdown === link.name && "rotate-180")} />
                 )}

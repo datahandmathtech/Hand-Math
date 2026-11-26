@@ -94,3 +94,12 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
+/* Hide third-party Tidio chat overlay while interactive 3D website modal is active */
+body.preview-modal-open #tidio-chat,
+body.preview-modal-open #tidio-chat-iframe,
+body.preview-modal-open iframe[id^="tidio"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

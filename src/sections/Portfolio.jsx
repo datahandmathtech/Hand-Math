@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, ArrowUpRight, Truck, CreditCard, HeartPulse, BarChart3, ShoppingBag, ScanLine } from 'lucide-react';
+import { ExternalLink, ArrowUpRight, Truck, CreditCard, HeartPulse, BarChart3, ShoppingBag, ScanLine, Sparkles } from 'lucide-react';
 import { cn } from '../utils/cn';
 
 const categories = ['All', 'Web App', 'Mobile App', 'AI & Data'];
@@ -124,6 +125,42 @@ const Portfolio = () => {
                 {cat}
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* Live 3D & Brand Websites Showcase Banner (10-Slot Tab Link) */}
+        <div className="mx-auto mb-12 max-w-7xl overflow-hidden rounded-3xl border border-electric/20 bg-white p-6 shadow-[0_18px_45px_-12px_rgba(37,99,235,0.12)] sm:p-8">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 lg:col-span-4">
+              <img
+                src="/demos/indras-delicacy/images/hero-udaipur.jpg"
+                alt="Indra's Delicacy 3D Website Preview"
+                className="h-48 w-full object-cover transition-transform duration-500 hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <div className="lg:col-span-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-50 px-3 py-1 text-[11px] font-bold tracking-wider text-emerald-700 uppercase">
+                <Sparkles className="h-3 w-3" />
+                Live 3D Website #01 / 10
+              </span>
+              <h3 className="mt-2 font-heading text-2xl font-bold text-navy">
+                Indra&apos;s Delicacy® &mdash; 3D Bottle Studio
+              </h3>
+              <p className="mt-1.5 text-sm text-navy/65">
+                Explore our new interactive 10-website showcase tab featuring Three.js 3D product
+                studios, responsive device previews, and full live demos.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:col-span-3 lg:justify-end">
+              <RouterLink
+                to="/websites"
+                className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm"
+              >
+                <span>Open Websites Tab</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </RouterLink>
+            </div>
           </div>
         </div>
 

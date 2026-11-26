@@ -12,6 +12,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['logo.png'],
+      workbox: {
+        navigateFallbackDenylist: [/^\/demos\//]
+      },
       manifest: {
         name: 'Hand Math IT Solutions',
         short_name: 'Hand Math',
