@@ -99,7 +99,7 @@ const Navbar = () => {
         cta: 'View Portfolio'
       },
       items: [
-        { name: '3D & Brand Websites (10 Slots)', path: '/websites', icon: Sparkles, desc: "Live 3D websites like Indra's Delicacy." },
+        { name: '3D & Brand Websites (10 Slots)', path: '/websites', icon: Sparkles, desc: "Live 3D websites like Royal Udaipur Pickles." },
         { name: 'Logistics Tech', path: '/portfolio?filter=logistics', icon: Truck, desc: 'Transforming fleet operations.' },
         { name: 'Enterprise ERP', path: '/portfolio?filter=erp', icon: Package, desc: 'Complex system integrations.' },
         { name: 'FinTech Solutions', path: '/portfolio?filter=fintech', icon: Receipt, desc: 'Secure financial platforms.' },

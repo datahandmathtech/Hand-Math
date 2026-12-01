@@ -121,7 +121,7 @@ const WebsiteShowcase = () => {
         </div>
       </section>
 
-      {/* Featured Live Website Spotlight (#01 Indra's Delicacy) */}
+      {/* Featured Live Website Spotlight (#01 Royal Udaipur Pickles) */}
       {featuredLive && (
         <section className="container mx-auto mb-16 px-6">
           <motion.div

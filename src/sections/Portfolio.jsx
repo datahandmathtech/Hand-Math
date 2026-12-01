@@ -133,8 +133,8 @@ const Portfolio = () => {
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="overflow-hidden rounded-2xl border border-slate-200 lg:col-span-4">
               <img
-                src="/demos/indras-delicacy/images/hero-udaipur.jpg"
-                alt="Indra's Delicacy 3D Website Preview"
+                src="/demos/royal-udaipur-pickles/images/hero-udaipur.jpg"
+                alt="Royal Udaipur Pickles 3D Website Preview"
                 className="h-48 w-full object-cover transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
@@ -145,7 +145,7 @@ const Portfolio = () => {
                 Live 3D Website #01 / 10
               </span>
               <h3 className="mt-2 font-heading text-2xl font-bold text-navy">
-                Indra&apos;s Delicacy® &mdash; 3D Bottle Studio
+                Royal Udaipur Pickles® &mdash; 3D Bottle Studio
               </h3>
               <p className="mt-1.5 text-sm text-navy/65">
                 Explore our new interactive 10-website showcase tab featuring Three.js 3D product
