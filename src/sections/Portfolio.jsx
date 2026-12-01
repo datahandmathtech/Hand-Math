@@ -128,13 +128,13 @@ const Portfolio = () => {
           </div>
         </div>
 
-        {/* Live 3D & Brand Websites Showcase Banner (10-Slot Tab Link) */}
+        {/* Live 3D Websites Showcase Banner */}
         <div className="mx-auto mb-12 max-w-7xl overflow-hidden rounded-3xl border border-electric/20 bg-white p-6 shadow-[0_18px_45px_-12px_rgba(37,99,235,0.12)] sm:p-8">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="overflow-hidden rounded-2xl border border-slate-200 lg:col-span-4">
               <img
                 src="/demos/royal-udaipur-pickles/images/hero-udaipur.jpg"
-                alt="Royal Udaipur Pickles 3D Website Preview"
+                alt="Royal Udaipur Pickles & KORA Atelier 3D Websites Preview"
                 className="h-48 w-full object-cover transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
@@ -142,14 +142,14 @@ const Portfolio = () => {
             <div className="lg:col-span-5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-50 px-3 py-1 text-[11px] font-bold tracking-wider text-emerald-700 uppercase">
                 <Sparkles className="h-3 w-3" />
-                Live 3D Website #01 / 10
+                2 Live 3D Websites
               </span>
               <h3 className="mt-2 font-heading text-2xl font-bold text-navy">
-                Royal Udaipur Pickles® &mdash; 3D Bottle Studio
+                Royal Udaipur Pickles® &amp; KORA ATELIER®
               </h3>
               <p className="mt-1.5 text-sm text-navy/65">
-                Explore our new interactive 10-website showcase tab featuring Three.js 3D product
-                studios, responsive device previews, and full live demos.
+                Explore our live interactive 3D e-commerce websites featuring WebGL product
+                studios, responsive device previews, and instant live demos.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-3 lg:justify-end">
