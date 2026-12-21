@@ -1,445 +1,426 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ShieldCheck, Users, FileText, ArrowRight, TrendingUp, Truck, 
-  Zap, CheckCircle2, Code, Cloud, Shield, Wrench, Cpu, BarChart3, 
-  Play, Check, Star, Navigation, Activity, CreditCard, Receipt
-} from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  ArrowUpRight,
+  LogIn,
+  Navigation,
+  Smartphone,
+  ShieldCheck,
+  Receipt,
+  Truck,
+  BarChart3,
+  Phone,
+  Lock,
+} from 'lucide-react';
 import SEO from '../components/SEO';
+import SectionTag from '../components/SectionTag';
+import AnimatedText from '../components/AnimatedText';
+import SpotlightCard from '../components/SpotlightCard';
+import WorkflowSheet from '../components/WorkflowSheet';
+import MarqueeStrip from '../components/MarqueeStrip';
 import FAQSection from '../components/FAQSection';
+import { COMPANY_INFO } from '../data/handmathContent';
+
+const LOGKARO_MODULES = [
+  {
+    num: '01',
+    icon: Navigation,
+    title: 'Bookings & Dispatch',
+    description:
+      'Capture trip routes, pickup times, vehicle assignments, and fare agreements once—handovers happen cleanly without copying into spreadsheets.',
+  },
+  {
+    num: '02',
+    icon: Smartphone,
+    title: 'Driver Duty & PWA',
+    description:
+      'Drivers log start/end odometer readings, attendance selfies, trip receipts, and expenses through a lightweight mobile web app.',
+  },
+  {
+    num: '03',
+    icon: Receipt,
+    title: 'Trip Expenses & Balances',
+    description:
+      'Track fuel, driver pay, tolls, and customer advances per trip so unpaid balances stay visible even after a trip closes.',
+  },
+  {
+    num: '04',
+    icon: ShieldCheck,
+    title: 'Vehicle Compliance Alerts',
+    description:
+      'Automated advance alerts for RC, PUC, Fitness certificates, Permits, and Insurance renewals across every vehicle in your fleet.',
+  },
+  {
+    num: '05',
+    icon: Truck,
+    title: 'Fastag & Maintenance',
+    description:
+      'Monitor Fastag balances, recharge logs, servicing schedules, and spare-part history directly alongside vehicle utilization.',
+  },
+  {
+    num: '06',
+    icon: BarChart3,
+    title: 'Owner Daily Reports',
+    description:
+      'See what each vehicle earned today before fixed costs, track pending receipts, and export attendance and settlement reports.',
+  },
+];
+
+const LOGKARO_MARQUEE = [
+  'Bookings & Dispatch',
+  'Driver Selfie Punch-In',
+  'Odometer Verification',
+  'Fuel & Toll Expenses',
+  'Balance Due Tracking',
+  'RC · PUC · Insurance Alerts',
+  'Fastag Logs',
+  'Owner Daily Contribution',
+];
+
+const LOGKARO_FAQS = [
+  {
+    question: 'What is LogKaro?',
+    answer:
+      'LogKaro is Handmath’s fleet operations software, inspired by our founder’s taxi business. It connects bookings, dispatch, driver duties, trip expenses, vehicle compliance, and customer balances in one system.',
+  },
+  {
+    question: 'How do existing fleet owners log in directly?',
+    answer:
+      'Click "Login to LogKaro" on this page (or from the LogKaro menu in the header) to open https://logkaro.com/login directly in your browser.',
+  },
+  {
+    question: 'Do drivers need a heavy mobile app download?',
+    answer:
+      'No. LogKaro uses a fast Progressive Web App (PWA) for drivers so they can mark duty, upload odometer readings, and log trip expenses directly from their phone browser.',
+  },
+  {
+    question: 'Can LogKaro show daily vehicle profit and pending balances?',
+    answer:
+      'Yes. You can see trip revenue minus fuel, driver pay, and trip expenses for each vehicle, along with any balance a customer still owes.',
+  },
+];
 
 const LogKaro = () => {
-  // Animation Variants
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } }
-  };
-
   const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "LogKaro CRM",
-    "operatingSystem": "Web, iOS, Android",
-    "applicationCategory": "BusinessApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    },
-    "description": "Smart Taxi & Fleet Management CRM. Manage your entire taxi fleet, track drivers in real-time, automate payroll, and handle vehicle compliance on a single, powerful platform."
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'LogKaro',
+    operatingSystem: 'Web, iOS, Android',
+    applicationCategory: 'BusinessApplication',
+    url: COMPANY_INFO.logkaroUrl,
+    description:
+      'Fleet operations software inspired by our founder’s taxi business. Connect bookings, drivers, trip expenses, compliance, and owner reports.',
   };
-
-  const logKaroFaqs = [
-    {
-      question: "What is LogKaro CRM?",
-      answer: "LogKaro CRM is a specialized Smart Taxi & Fleet Management software designed to automate driver tracking, payroll, vehicle compliance, and overall logistics operations in a single dashboard."
-    },
-    {
-      question: "Does LogKaro have a mobile app for drivers?",
-      answer: "Yes, LogKaro provides a fast, lightweight Progressive Web App (PWA) for drivers. They can log trips, upload expenses, report accidents, and mark their attendance directly from their mobile phones."
-    },
-    {
-      question: "Can it track vehicle compliance like insurance and PUC?",
-      answer: "Absolutely. LogKaro automatically alerts you 30 days in advance for expiring vehicle documents like RC, PUC, Fitness certificates, Permits, and Insurance."
-    },
-    {
-      question: "Does LogKaro handle driver payroll?",
-      answer: "Yes, LogKaro features a Smart Payroll & Expense module that automates driver salaries, daily wages, overtime (OT), and daily expenses like fuel logs and parking fees."
-    }
-  ];
 
   return (
     <motion.main
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="bg-offwhite text-navy min-h-screen pt-28 font-body overflow-hidden"
+      transition={{ duration: 0.35 }}
     >
-      <SEO 
-        title="LogKaro - Smart Taxi & Fleet Management CRM" 
-        description="Manage your entire taxi fleet, track drivers in real-time, automate payroll, and handle vehicle compliance with LogKaro CRM."
-        url="/logkaro" 
-        schema={softwareSchema} 
+      <SEO
+        title="LogKaro · Fleet Operations Software"
+        description="LogKaro connects bookings, dispatch, driver duties, trip expenses, vehicle compliance, and owner reports. Direct LogKaro portal login available."
+        url="/logkaro"
+        schema={softwareSchema}
       />
 
-      {/* 1. HERO SECTION - Breathtaking SaaS Layout */}
-      <section className="relative pt-6 pb-24 lg:pt-8 lg:pb-32 overflow-hidden">
-        {/* Abstract Background Elements */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] md:w-[800px] md:h-[800px] bg-electric/10 blur-[120px] rounded-full pointer-events-none" />
-        
+      {/* Hero Section */}
+      <section className="relative pt-36 sm:pt-40 pb-20 bg-offwhite overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-grid-blueprint opacity-65" />
+        <motion.div
+          animate={{ scale: [1, 1.1, 1], opacity: [0.4, 0.75, 0.4] }}
+          transition={{ repeat: Infinity, duration: 8, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -top-24 right-0 w-[560px] h-[560px] bg-electric/12 rounded-full blur-[120px]"
+        />
+
         <div className="container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center">
-            
-            {/* Left Column: Typography & CTA */}
-            <motion.div 
-              initial="hidden" animate="visible" variants={staggerContainer}
-              className="lg:col-span-6 flex flex-col items-start text-left"
-            >
-              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-3 py-1.5 bg-electric/10 text-electric rounded-full font-semibold text-xs tracking-wide mb-6 border border-electric/20 backdrop-blur-md">
-                <SparklesIcon /> Introducing LogKaro v2.0
-              </motion.div>
-              
-              <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl lg:text-[64px] font-heading font-bold text-navy mb-6 leading-[1.05] tracking-tight">
-                Smart Taxi & <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric to-purple-600">Fleet Management CRM.</span>
-              </motion.h1>
-              
-              <motion.p variants={fadeUp} className="text-gold text-lg md:text-xl mb-10 max-w-xl leading-relaxed font-light">
-                Manage your entire taxi fleet, track drivers in real-time, automate payroll, and handle vehicle compliance on a single, powerful platform. Say goodbye to paperwork and WhatsApp updates!
-              </motion.p>
-              
-              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                <a href="https://logkaro.com/login" target="_blank" rel="noopener noreferrer" className="btn-primary flex items-center justify-center gap-2">
-                  Access Portal
-                  <ArrowRight size={18} />
-                </a>
-                <RouterLink to="/contact" className="btn-outline flex items-center justify-center gap-2">
-                  <Play size={16} className="fill-navy" /> Watch Demo
-                </RouterLink>
-              </motion.div>
-
-            </motion.div>
-
-            {/* Right Column: Animated Dashboard Mockup */}
-            <motion.div 
-              initial={{ opacity: 0, x: 40, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 1, delay: 0.3, type: 'spring', stiffness: 100 }}
-              className="lg:col-span-6 relative lg:-mt-16"
-            >
-              <img 
-                src="/dashboard-preview.png" 
-                alt="LogKaro Executive Dashboard" 
-                className="w-full h-auto rounded-2xl shadow-2xl border border-navy/10 relative z-20" 
-              />
-
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* --- NEW SECTIONS REQUESTED BY USER --- */}
-      
-      {/* SECTION 2: Interactive Product Cards */}
-      <section className="py-24 bg-offwhite">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {[
-              { id: 'software-define', title: 'Software Define', icon: Code },
-              { id: 'workflow', title: 'Workflow', icon: Zap },
-              { id: 'features', title: 'Features', icon: Star },
-              { id: 'pricing', title: 'Pricing', icon: CreditCard }
-            ].map((item) => (
-              <RouterLink 
-                key={item.id}
-                to={`/logkaro/${item.id}`}
-                className="group flex flex-col bg-white p-8 rounded-3xl shadow-sm border border-black/5 hover:shadow-2xl hover:border-electric/30 hover:-translate-y-2 transition-all duration-300"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
               >
-                <div className="w-14 h-14 rounded-2xl bg-offwhite flex items-center justify-center text-navy mb-6 group-hover:bg-electric group-hover:text-white transition-colors">
-                  <item.icon size={28} />
+                <SectionTag>Flagship Product · Fleet Management</SectionTag>
+              </motion.div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-heading font-extrabold text-navy tracking-tight leading-[1.06]">
+                <AnimatedText
+                  text="LogKaro — Software built for"
+                  accentText="taxi & fleet owners."
+                />
+              </h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed"
+              >
+                Inspired by our founder’s taxi business. A booking changes hands between dispatch, the driver and billing—LogKaro connects every trip, expense and receipt so you can trace a balance back to its source.
+              </motion.p>
+
+              {/* Direct Login + Product Actions */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="flex flex-wrap items-center gap-4 pt-1"
+              >
+                <a
+                  href={COMPANY_INFO.logkaroLoginUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary group"
+                >
+                  <LogIn size={17} />
+                  <span>Login to LogKaro</span>
+                  <ArrowUpRight
+                    size={17}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+
+                <RouterLink
+                  to="/contact?service=LogKaro"
+                  className="btn-secondary group"
+                >
+                  <span>Book a Demo</span>
+                  <ArrowUpRight
+                    size={17}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </RouterLink>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="pt-2 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-500"
+              >
+                <a
+                  href={COMPANY_INFO.logkaroUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-electric hover:underline"
+                >
+                  <span>Visit logkaro.com</span>
+                  <ArrowUpRight size={14} />
+                </a>
+                <span>·</span>
+                <a
+                  href={COMPANY_INFO.phoneHref}
+                  className="inline-flex items-center gap-1.5 font-semibold text-navy hover:text-electric transition-colors"
+                >
+                  <Phone size={14} className="text-electric" />
+                  <span>{COMPANY_INFO.phone}</span>
+                </a>
+              </motion.div>
+            </div>
+
+            {/* Dashboard Preview Frame */}
+            <motion.div
+              initial={{ opacity: 0, x: 30, scale: 0.96 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 relative"
+            >
+              <div className="rounded-[28px] bg-white p-3 border border-slate-200/90 shadow-[0_32px_80px_-24px_rgba(11,21,40,0.2)]">
+                <div className="flex items-center justify-between px-3 py-2 border-b border-slate-100 mb-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                  </div>
+                  <a
+                    href={COMPANY_INFO.logkaroLoginUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-[11px] font-mono font-semibold text-slate-600 hover:text-electric transition-colors"
+                  >
+                    <Lock size={10} />
+                    <span>logkaro.com/login</span>
+                  </a>
                 </div>
-                <h3 className="text-xl font-bold text-navy mb-3 group-hover:text-electric transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-navy/60 text-sm leading-relaxed mb-6 flex-1">
-                  [Add your short description for {item.title} here...]
-                </p>
-                <div className="flex items-center text-electric text-sm font-bold gap-2 mt-auto">
-                  Explore <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+
+                <div className="rounded-2xl overflow-hidden bg-slate-900">
+                  <img
+                    src="/dashboard-preview.png"
+                    alt="LogKaro fleet operations dashboard"
+                    className="w-full h-auto object-cover"
+                  />
                 </div>
-              </RouterLink>
-            ))}
+              </div>
+
+              <motion.div
+                animate={{ y: [-5, 5, -5] }}
+                transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
+                className="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-4 rounded-2xl bg-navy text-white px-4 py-3 border border-white/10 shadow-xl"
+              >
+                <span className="w-2.5 h-2.5 rounded-full bg-amberbrand animate-pulse" />
+                <div>
+                  <p className="text-xs font-bold">Car 07 · Daily Contribution</p>
+                  <p className="text-[11px] font-mono text-amberbrand">
+                    ₹3,500 after trip costs
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 2. BENTO GRID FEATURES SECTION */}
-      <section className="py-24 bg-white relative z-20">
-        <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="font-heading font-bold text-navy mb-4">Everything You Need to Run Your Fleet.</h2>
-            <p className="text-gold text-lg">
-              Powerful features engineered to automate your day-to-day taxi and logistics operations.
-            </p>
-          </div>
+      <MarqueeStrip items={LOGKARO_MARQUEE} />
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-6xl mx-auto">
-            {/* 1. Large Card (Span 8) - GPS */}
-            <div className="md:col-span-8 glass-card bg-offwhite p-8 md:p-12 overflow-hidden relative group">
-              <div className="relative z-10 w-full md:w-2/3">
-                <Navigation className="text-electric mb-6" size={32} />
-                <h3 className="text-2xl font-bold font-heading mb-3">Smart Driver Attendance & Verification</h3>
-                <p className="text-navy/60 leading-relaxed mb-6">
-                  Smart Punch-In and Punch-Out system. Capture live driver selfies and exact odometer readings digitally at the start and end of every duty to ensure total transparency.
-                </p>
-                <RouterLink to="/contact" className="inline-flex items-center gap-1 text-sm font-semibold text-electric group-hover:gap-2 transition-all">
-                  Learn more <ArrowRight size={16} />
+      {/* Live Trip & Balance Workflow */}
+      <section className="py-20 bg-white">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6">
+              <WorkflowSheet
+                tag="CONCEPT PREVIEW · SAMPLE DATA"
+                title="LogKaro / Trip 024"
+                subtitle="Pickup · 07:30 · Car 07"
+                rows={[
+                  { label: 'Trip fare', value: '₹4,800', mono: true },
+                  { label: 'Collected', value: '₹3,000', mono: true },
+                  { label: 'Balance due', value: '₹1,800', mono: true },
+                ]}
+              />
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-6 space-y-6"
+            >
+              <SectionTag>How a trip flows</SectionTag>
+              <h2 className="text-3xl sm:text-5xl font-heading font-bold text-navy tracking-tight leading-[1.08]">
+                A trip can close while{' '}
+                <span className="text-electric">collection stays open.</span>
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                With a ₹4,800 fare and ₹3,000 received, ₹1,800 remains due. LogKaro separates trip completion from payment settlement so dispatchers, drivers, and accounts work off the same record.
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <RouterLink to="/reports" className="btn-primary group">
+                  <span>Try Owner Reports Calculator</span>
+                  <ArrowUpRight
+                    size={17}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </RouterLink>
               </div>
-              {/* Decorative Map Graphic */}
-              <div className="hidden md:flex absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-blue-100/50 to-transparent items-center justify-center opacity-50 group-hover:opacity-100 transition-opacity">
-                <div className="w-64 h-64 border border-electric/20 rounded-full flex items-center justify-center relative">
-                  <div className="w-48 h-48 border border-electric/20 rounded-full animate-ping" style={{ animationDuration: '3s' }} />
-                  <div className="w-3 h-3 bg-electric rounded-full absolute top-10 left-10 shadow-[0_0_15px_rgba(37,99,235,1)]" />
-                  <div className="w-3 h-3 bg-purple-500 rounded-full absolute bottom-16 right-16 shadow-[0_0_15px_rgba(168,85,247,1)]" />
-                </div>
-              </div>
-            </div>
-
-            {/* 5. Mobile App (Span 4) */}
-            <div className="md:col-span-4 glass-card bg-navy p-8 text-white relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-electric/30 blur-2xl rounded-full -mr-10 -mt-10" />
-              <Zap className="text-white/80 mb-6 relative z-10" size={32} />
-              <h3 className="text-2xl font-bold font-heading mb-3 relative z-10">Driver-Friendly Mobile App (PWA)</h3>
-              <p className="text-white/60 text-sm leading-relaxed relative z-10">
-                Equip your drivers with a fast, lightweight web app. No heavy downloads required—drivers can log their trips, upload expenses, and report accidents in one tap.
-              </p>
-            </div>
-
-            {/* 2. Compliance (Span 4) */}
-            <div className="md:col-span-4 glass-card bg-offwhite p-8 group hover:shadow-lg transition-all border border-black/5">
-              <ShieldCheck className="text-green-500 mb-6" size={32} />
-              <h3 className="text-xl font-bold font-heading mb-2">Vehicle & Compliance</h3>
-              <p className="text-gold text-sm">Never miss a renewal date. Get automated alerts for expiring vehicle documents like RC, PUC, Fitness, Permit, and Insurance 30 days in advance.</p>
-            </div>
-            
-            {/* 3. Payroll (Span 4) */}
-            <div className="md:col-span-4 glass-card bg-offwhite p-8 group hover:shadow-lg transition-all border border-black/5">
-              <CreditCard className="text-purple-500 mb-6" size={32} />
-              <h3 className="text-xl font-bold font-heading mb-2">Smart Payroll & Expense</h3>
-              <p className="text-gold text-sm">Automate driver salaries, daily wages, and overtime (OT). Track daily expenses like fuel logs, parking fees, and border taxes seamlessly.</p>
-            </div>
-            
-            {/* 4. Fastag (Span 4) */}
-            <div className="md:col-span-4 glass-card bg-offwhite p-8 group hover:shadow-lg transition-all border border-black/5">
-              <Truck className="text-amber-500 mb-6" size={32} />
-              <h3 className="text-xl font-bold font-heading mb-2">Fastag & Maintenance</h3>
-              <p className="text-gold text-sm">Monitor Fastag balances, recharge history, and vehicle maintenance logs. Keep track of spare parts warranty directly from your dashboard.</p>
-            </div>
-
-            {/* 6. Analytics (Span 12) */}
-            <div className="md:col-span-12 glass-card bg-offwhite p-8 md:p-12 group hover:shadow-lg transition-all border border-black/5 flex flex-col md:flex-row items-center gap-8">
-              <div className="flex-grow">
-                <BarChart3 className="text-electric mb-6" size={32} />
-                <h3 className="text-2xl font-bold font-heading mb-3">One-Click Reports & Analytics</h3>
-                <p className="text-gold text-sm max-w-3xl">Make data-driven decisions. Export comprehensive monthly reports of driver attendance, vehicle usage, and financial settlements in PDF or Excel formats instantly.</p>
-              </div>
-              <div className="w-full md:w-auto shrink-0 flex gap-2">
-                 <button className="px-6 py-3 bg-white border border-black/10 rounded-xl font-bold text-sm text-navy hover:bg-electric hover:text-white hover:border-electric transition-colors shadow-sm">
-                   Export PDF
-                 </button>
-                 <button className="px-6 py-3 bg-white border border-black/10 rounded-xl font-bold text-sm text-navy hover:bg-green-600 hover:text-white hover:border-green-600 transition-colors shadow-sm">
-                   Export Excel
-                 </button>
-              </div>
-            </div>
-
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 3. DASHBOARD SHOWCASE SECTION */}
-      <section className="py-24 bg-navy relative z-20 overflow-hidden">
-        {/* Background Gradients */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] bg-electric/20 blur-[120px] rounded-full pointer-events-none" />
-        
-        <div className="container relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-heading font-bold text-white mb-6 text-4xl md:text-5xl">Mission Control for Your Fleet</h2>
-            <p className="text-white/70 text-lg">
-              A meticulously crafted command center that gives you god-mode visibility over every vehicle, driver, and transaction.
-            </p>
-          </div>
-
-          <div className="relative w-full max-w-5xl mx-auto">
-            {/* Main Dashboard Window */}
-            <motion.div 
-              initial={{ y: 40, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="glass-card bg-white/5 border-white/10 p-2 shadow-2xl backdrop-blur-2xl rounded-3xl"
-            >
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5 rounded-t-3xl">
-                <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <span className="w-3 h-3 rounded-full bg-green-500/80" />
-              </div>
-              <div className="p-6 md:p-10 bg-navy/50 rounded-b-3xl grid grid-cols-1 md:grid-cols-12 gap-6">
-                
-                {/* Left Sidebar */}
-                <div className="md:col-span-3 space-y-4">
-                   <div className="h-10 bg-white/10 rounded-lg animate-pulse" />
-                   <div className="h-10 bg-white/5 rounded-lg w-4/5" />
-                   <div className="h-10 bg-white/5 rounded-lg w-5/6" />
-                   <div className="h-10 bg-white/5 rounded-lg w-full" />
-                   <div className="h-10 bg-electric/20 rounded-lg w-4/5 border border-electric/30" />
-                </div>
-
-                {/* Main Content Area */}
-                <div className="md:col-span-9 space-y-6">
-                  {/* Top KPIs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                     <div className="p-4 bg-white/5 rounded-xl border border-white/10">
-                       <span className="text-white/50 text-xs block mb-2 uppercase">Total Revenue</span>
-                       <span className="text-2xl font-bold text-white font-heading">₹2,84,500</span>
-                       <span className="text-green-400 text-xs flex items-center gap-1 mt-2"><TrendingUp size={12}/> +14.2%</span>
-                     </div>
-                     <div className="p-4 bg-white/5 rounded-xl border border-white/10">
-                       <span className="text-white/50 text-xs block mb-2 uppercase">Active Shifts</span>
-                       <span className="text-2xl font-bold text-white font-heading">142</span>
-                       <span className="text-green-400 text-xs flex items-center gap-1 mt-2"><TrendingUp size={12}/> +5.1%</span>
-                     </div>
-                     <div className="p-4 bg-electric/20 rounded-xl border border-electric/30">
-                       <span className="text-white/80 text-xs block mb-2 uppercase">Fleet Utilization</span>
-                       <span className="text-2xl font-bold text-white font-heading">94.8%</span>
-                       <span className="text-white/60 text-xs flex items-center gap-1 mt-2">Optimal</span>
-                     </div>
-                  </div>
-
-                  {/* Main Graph & Timeline */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="lg:col-span-2 p-6 bg-white/5 rounded-2xl border border-white/10 h-64 flex flex-col justify-end">
-                      {/* Fake Graph */}
-                      <div className="flex justify-between items-end gap-2 h-40">
-                         {[30, 45, 60, 40, 75, 85, 65, 90, 100, 80].map((h, i) => (
-                           <div key={i} className="w-full bg-electric/50 rounded-t-sm hover:bg-electric transition-colors" style={{ height: `${h}%` }} />
-                         ))}
-                      </div>
-                    </div>
-                    
-                    <div className="lg:col-span-1 p-6 bg-white/5 rounded-2xl border border-white/10 space-y-4">
-                      <span className="text-white/50 text-xs uppercase block mb-4">Live Activity</span>
-                      <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-green-500" />
-                        <div className="flex-1 h-2 bg-white/10 rounded-full" />
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-amber-500" />
-                        <div className="flex-1 h-2 bg-white/10 rounded-full w-3/4" />
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-electric" />
-                        <div className="flex-1 h-2 bg-white/10 rounded-full w-5/6" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-            
-            {/* Floating Layered UI Elements (Stripe style) */}
-            <motion.div 
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="absolute -bottom-10 -left-10 glass-card bg-white p-4 rounded-2xl shadow-2xl flex items-center gap-4 z-30"
-            >
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
-                <Receipt size={24} />
-              </div>
-              <div>
-                <span className="block text-sm font-bold text-navy">Invoice Paid</span>
-                <span className="block text-xs text-gold">₹12,400 from UberFleet</span>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="absolute top-20 -right-12 glass-card bg-white p-4 rounded-2xl shadow-2xl z-30"
-            >
-               <span className="block text-xs font-bold text-navy/40 uppercase mb-2">Fleet Health</span>
-               <div className="w-32 h-2 bg-black/5 rounded-full overflow-hidden">
-                 <div className="w-[94%] h-full bg-gradient-to-r from-electric to-purple-500" />
-               </div>
-            </motion.div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 4. TESTIMONIALS CAROUSEL (Glassmorphism) */}
-      <section className="py-24 bg-offwhite relative overflow-hidden border-y border-black/5">
+      {/* 6 Core Modules */}
+      <section className="py-20 bg-electric-soft/55 border-y border-slate-200/70">
         <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="font-heading font-bold text-navy mb-4">Trusted by Industry Leaders</h2>
+          <div className="max-w-2xl mb-12 space-y-3">
+            <SectionTag>Inside LogKaro</SectionTag>
+            <h2 className="text-3xl sm:text-5xl font-heading font-bold text-navy tracking-tight">
+              Built around daily fleet work
+            </h2>
           </div>
-          
-          <div className="flex gap-6 overflow-x-auto pb-10 hide-scrollbar snap-x snap-mandatory px-4" style={{ scrollbarWidth: 'none' }}>
-            {/* Fake Reviews */}
-            {[
-              { name: 'Sarah Jenkins', role: 'VP Operations, TransitGo', text: 'LogKaro completely revolutionized our dispatch workflow. We cut manual auditing time by 80%.' },
-              { name: 'David Chen', role: 'CEO, FastLogistics', text: 'The interface is stunningly fast. Our drivers actually enjoy using the mobile app to log receipts.' },
-              { name: 'Michael Ross', role: 'Fleet Manager, MetroRide', text: 'LogKaro has made our operations completely paperless. Zero downtime in two years of operation.' }
-            ].map((review, idx) => (
-              <div key={idx} className="glass-card bg-white p-8 min-w-[350px] md:min-w-[400px] snap-center flex-shrink-0">
-                <div className="flex text-amber-400 mb-4">
-                  <Star size={16} fill="currentColor" />
-                  <Star size={16} fill="currentColor" />
-                  <Star size={16} fill="currentColor" />
-                  <Star size={16} fill="currentColor" />
-                  <Star size={16} fill="currentColor" />
-                </div>
-                <p className="text-navy text-base leading-relaxed mb-6 font-medium">"{review.text}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-electric to-purple-500 flex items-center justify-center text-white font-bold text-sm">
-                    {review.name.charAt(0)}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {LOGKARO_MODULES.map((mod, idx) => {
+              const Icon = mod.icon;
+              return (
+                <SpotlightCard
+                  key={mod.num}
+                  delay={idx * 0.05}
+                  className="bg-white border border-slate-200/80 shadow-[0_14px_40px_-16px_rgba(11,21,40,0.08)] hover:border-electric/40"
+                >
+                  <div className="p-7 flex flex-col gap-4 h-full group">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="w-12 h-12 rounded-2xl bg-electric-soft text-electric flex items-center justify-center group-hover:bg-electric group-hover:text-white transition-colors">
+                        <Icon size={22} />
+                      </div>
+                      <span className="font-mono text-xs font-bold tracking-[0.2em] text-electric bg-electric-soft px-3 py-1 rounded-full">
+                        {mod.num}
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl font-heading font-bold text-navy group-hover:text-electric transition-colors">
+                      {mod.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                      {mod.description}
+                    </p>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-navy">{review.name}</h4>
-                    <span className="text-xs text-gold">{review.role}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
+                </SpotlightCard>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 5. FAQ SECTION FOR GEO */}
-      <FAQSection faqs={logKaroFaqs} title="LogKaro FAQs" subtitle="Common questions about our fleet management CRM." />
+      <FAQSection faqs={LOGKARO_FAQS} title="LogKaro questions" />
 
-      {/* 6. PREMIUM CTA SECTION */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-navy" />
-        <div className="absolute inset-0 bg-gradient-to-br from-electric/40 to-transparent" />
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-electric/20 to-transparent blur-3xl" />
-        
-        <div className="container relative z-10 text-center text-white">
-          <h2 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-6">Ready to accelerate?</h2>
-          <p className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-            Join hundreds of modern businesses scaling their fleets with LogKaro CRM.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <RouterLink to="/contact" className="px-8 py-4 rounded-full bg-white text-navy font-bold hover:scale-105 transition-transform shadow-[0_0_30px_rgba(255,255,255,0.2)]">
-              Get Started Now
-            </RouterLink>
-            <a href="https://logkaro.com/login" target="_blank" rel="noopener noreferrer" className="px-8 py-4 rounded-full border border-white/20 bg-white/5 backdrop-blur text-white font-bold hover:bg-white/10 transition-colors">
-              Access Portal
-            </a>
-          </div>
+      {/* Direct Login Portal Band */}
+      <section className="py-16 pb-20">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.5 }}
+            className="relative rounded-[32px] bg-gradient-to-br from-navy via-navy-light to-navy-dark text-white px-6 py-14 sm:px-12 sm:py-16 text-center overflow-hidden shadow-2xl"
+          >
+            <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-60" />
+            <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-electric/30 blur-[100px] rounded-full" />
+
+            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+              <SectionTag dark>LogKaro Portal</SectionTag>
+              <h2 className="text-3xl sm:text-5xl font-heading font-bold tracking-tight">
+                Ready to log in or{' '}
+                <span className="text-amberbrand">see LogKaro live?</span>
+              </h2>
+              <p className="text-base sm:text-lg text-slate-300">
+                Existing users can sign in directly to the LogKaro dashboard, or call us at{' '}
+                <a
+                  href={COMPANY_INFO.phoneHref}
+                  className="text-amberbrand font-semibold hover:underline"
+                >
+                  {COMPANY_INFO.phone}
+                </a>{' '}
+                for a walkthrough.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <a
+                  href={COMPANY_INFO.logkaroLoginUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-amberbrand text-navy font-bold text-sm sm:text-base hover:bg-white transition-all hover:-translate-y-0.5 shadow-xl"
+                >
+                  <LogIn size={18} />
+                  <span>Direct LogKaro Login</span>
+                  <ArrowUpRight size={18} />
+                </a>
+
+                <RouterLink
+                  to="/contact?service=LogKaro"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white/10 border border-white/20 text-white font-semibold text-sm sm:text-base hover:bg-white/20 transition-colors"
+                >
+                  <span>Request Setup</span>
+                  <ArrowUpRight size={17} />
+                </RouterLink>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
     </motion.main>
   );
 };
-
-// Mini Sparkles Icon for the hero badge
-function SparklesIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor"/>
-    </svg>
-  )
-}
 
 export default LogKaro;

@@ -1,385 +1,517 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Menu, X, ChevronRight, ChevronDown, 
-  ShieldCheck, Receipt, Package, Globe, Smartphone, Sparkles, MessageSquare, ArrowRight, Truck
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ArrowUpRight,
+  Code2,
+  Workflow,
+  Layout,
+  TrendingUp,
+  BarChart3,
+  Building2,
+  Hammer,
+  Sparkles,
+  Truck,
+  LogIn,
 } from 'lucide-react';
 import { cn } from '../utils/cn';
+import { COMPANY_INFO, SERVICES_NAV } from '../data/handmathContent';
+import ScrollProgressBar from '../components/ScrollProgressBar';
+
+const SERVICE_ICONS = {
+  '/software': Code2,
+  '/automation': Workflow,
+  '/websites': Layout,
+  '/growth': TrendingUp,
+  '/reports': BarChart3,
+  '/industries': Building2,
+  '/build': Hammer,
+};
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null);
-  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(null);
+  const [openMenu, setOpenMenu] = useState(null); // 'services' | 'logkaro' | null
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const location = useLocation();
+  const closeTimeoutRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Framer Motion Variants
-  const dropdownVariants = {
-    hidden: { opacity: 0, y: 15, scale: 0.95, filter: 'blur(10px)' },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      scale: 1, 
-      filter: 'blur(0px)',
-      transition: { type: 'spring', stiffness: 400, damping: 30, mass: 0.8, staggerChildren: 0.05 }
-    },
-    exit: { opacity: 0, y: 10, scale: 0.95, filter: 'blur(5px)', transition: { duration: 0.2, ease: "easeIn" } }
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const isServiceRoute = SERVICES_NAV.some((item) => item.path === location.pathname);
+  const isLogKaroRoute = location.pathname.startsWith('/logkaro');
+
+  const openDropdown = (name) => {
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    setOpenMenu(name);
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, x: -10 },
-    visible: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } }
+  const closeDropdown = () => {
+    closeTimeoutRef.current = setTimeout(() => setOpenMenu(null), 140);
   };
 
-  const mobileMenuVariants = {
-    hidden: { opacity: 0, height: 0 },
-    visible: { opacity: 1, height: 'auto', transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
-    exit: { opacity: 0, height: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }
+  const closeAllMenus = () => {
+    setOpenMenu(null);
+    setIsMobileMenuOpen(false);
   };
 
-  const navLinks = [
-    { name: 'About Us', path: '/about' },
-    {
-      name: 'Products',
-      path: '/products',
-      isDropdown: true,
-      type: 'mega',
-      featured: {
-        name: 'LogKaro CRM',
-        path: '/logkaro',
-        desc: 'Flagship Fleet CRM for modern businesses.',
-        icon: Truck,
-        badge: 'NEW',
-        cta: 'Explore Product'
-      },
-      items: [
-        { name: 'Billing Software', path: '/billing-software', desc: 'Streamline invoicing and payments.', icon: Receipt },
-        { name: 'Inventory Software', path: '/inventory-software', desc: 'Real-time stock tracking and analytics.', icon: Package },
-      ]
-    },
-    {
-      name: 'Services',
-      path: '/services',
-      isDropdown: true,
-      type: 'mega',
-      featured: {
-        name: 'Enterprise IT',
-        path: '/services',
-        desc: 'End-to-end managed infrastructure & technical support.',
-        icon: ShieldCheck,
-        badge: 'CORE',
-        cta: 'View All Services'
-      },
-      items: [
-        { name: 'Web Development', path: '/services/web-development', icon: Globe, desc: 'High-performance scalable websites.' },
-        { name: 'App Development', path: '/services/app-development', icon: Smartphone, desc: 'Native iOS and Android apps.' },
-        { name: 'AI Automation', path: '/services/ai-automation', icon: Sparkles, desc: 'Next-gen workflow automation.' },
-      ]
-    },
-    {
-      name: 'Portfolio',
-      path: '/portfolio',
-      isDropdown: true,
-      type: 'mega',
-      featured: {
-        name: 'Success Stories',
-        path: '/portfolio',
-        desc: 'See how we scale businesses globally with custom solutions.',
-        icon: Globe,
-        badge: 'CASE STUDIES',
-        cta: 'View Portfolio'
-      },
-      items: [
-        { name: '3D & Brand Websites (10 Slots)', path: '/websites', icon: Sparkles, desc: "Live 3D websites like Royal Udaipur Pickles." },
-        { name: 'Logistics Tech', path: '/portfolio?filter=logistics', icon: Truck, desc: 'Transforming fleet operations.' },
-        { name: 'Enterprise ERP', path: '/portfolio?filter=erp', icon: Package, desc: 'Complex system integrations.' },
-        { name: 'FinTech Solutions', path: '/portfolio?filter=fintech', icon: Receipt, desc: 'Secure financial platforms.' },
-      ]
-    },
-    { name: 'Websites', path: '/websites', badge: 'LIVE' },
-    { name: 'Knowledge Base', path: '/knowledge-base' },
-    { name: 'Contact Us', path: '/contact' },
+  const primaryLinks = [
+    { name: 'Our work', path: '/work' },
+    { name: 'Startups', path: '/startups' },
+    { name: 'Founder’s Desk', path: '/founder' },
+    { name: 'Our story', path: '/story' },
   ];
 
-  const toggleMobileDropdown = (name) => {
-    setMobileDropdownOpen(mobileDropdownOpen === name ? null : name);
-  };
-
-  let timeoutId = null;
-
-  const handleMouseEnter = (name) => {
-    if (timeoutId) clearTimeout(timeoutId);
-    setActiveDropdown(name);
-  };
-
-  const handleMouseLeave = () => {
-    timeoutId = setTimeout(() => {
-      setActiveDropdown(null);
-    }, 150); // Slight delay for smooth UX
-  };
-
   return (
-    <div className="fixed top-0 left-0 w-full z-50 pointer-events-none px-4 sm:px-6 lg:px-8 pt-6 transition-all duration-500">
-      <nav
-        className={cn(
-          "mx-auto w-full max-w-7xl pointer-events-auto transition-all duration-500 rounded-full",
-          isScrolled 
-            ? "bg-white/95 backdrop-blur-2xl border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.08)] py-3 px-6 sm:px-8 lg:px-10" 
-            : "bg-white/90 backdrop-blur-xl border border-black/5 shadow-md py-4 px-6 sm:px-8 lg:px-10"
-        )}
+    <header id="top" className="fixed top-0 left-0 w-full z-50 pointer-events-none">
+      <ScrollProgressBar />
+
+      {/* Startup Announcement Bar */}
+      <RouterLink
+        to="/startups"
+        onClick={closeAllMenus}
+        className="pointer-events-auto flex items-center justify-center gap-2 bg-navy text-white text-xs sm:text-[13px] py-2 px-4 text-center hover:bg-navy-light transition-colors border-b border-white/10"
       >
-        <div className="flex items-center justify-between w-full">
-          {/* Logo */}
-          <RouterLink to="/" className="flex items-center group relative z-50 mix-blend-multiply">
-            <img src="/logo.png" alt="Hand Math Technologies" className="h-[50px] md:h-[60px] w-auto object-contain origin-left group-hover:scale-105 transition-transform duration-300" />
-          </RouterLink>
+        <span className="inline-flex h-2 w-2 rounded-full bg-amberbrand animate-pulse shrink-0" />
+        <span className="text-slate-200">Newly registered startup?</span>
+        <span className="font-bold text-amberbrand inline-flex items-center gap-1">
+          Get free guidance and services →
+        </span>
+      </RouterLink>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <div
-              key={link.name}
-              className="relative"
-              onMouseEnter={() => link.isDropdown && handleMouseEnter(link.name)}
-              onMouseLeave={() => link.isDropdown && handleMouseLeave()}
+      {/* Floating Glass Navbar */}
+      <div className="px-4 sm:px-6 lg:px-8 pt-3 transition-all duration-300">
+        <nav
+          aria-label="Primary navigation"
+          className={cn(
+            'mx-auto w-full max-w-7xl pointer-events-auto rounded-full transition-all duration-300 px-4 sm:px-6 lg:px-7',
+            isScrolled
+              ? 'bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-[0_14px_40px_-15px_rgba(11,21,40,0.16)] py-2.5'
+              : 'bg-white/90 backdrop-blur-xl border border-slate-200/75 shadow-[0_8px_28px_-12px_rgba(11,21,40,0.08)] py-3'
+          )}
+        >
+          <div className="flex items-center justify-between gap-4">
+            {/* Brand */}
+            <RouterLink
+              to="/"
+              onClick={closeAllMenus}
+              className="flex items-center gap-2.5 group shrink-0"
             >
-              <RouterLink
-                to={link.path || '#'}
-                className={cn(
-                  "relative px-3.5 py-2 text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 rounded-full whitespace-nowrap",
-                  location.pathname === link.path || (link.isDropdown && activeDropdown === link.name) 
-                    ? "text-navy bg-white shadow-sm" 
-                    : "text-navy/70 hover:text-navy hover:bg-black/5"
-                )}
+              <img
+                src="/logo.png"
+                alt="Handmath"
+                className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 mix-blend-multiply"
+              />
+              <span className="font-heading font-bold text-xl tracking-tight text-navy">
+                Handmath
+              </span>
+            </RouterLink>
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center gap-1">
+              {/* Services Mega Dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => openDropdown('services')}
+                onMouseLeave={closeDropdown}
               >
-                {link.name}
-                {link.badge && (
-                  <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-emerald-700 uppercase">
-                    {link.badge}
-                  </span>
-                )}
-                {link.isDropdown && (
-                  <ChevronDown size={14} className={cn("transition-transform duration-300 opacity-60", activeDropdown === link.name && "rotate-180")} />
-                )}
-              </RouterLink>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenMenu((prev) => (prev === 'services' ? null : 'services'))
+                  }
+                  aria-expanded={openMenu === 'services'}
+                  className={cn(
+                    'relative px-3.5 py-2 rounded-full text-sm font-semibold inline-flex items-center gap-1.5 transition-colors',
+                    isServiceRoute || openMenu === 'services'
+                      ? 'text-electric'
+                      : 'text-navy/75 hover:text-navy'
+                  )}
+                >
+                  {(isServiceRoute || openMenu === 'services') && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-electric-soft -z-10"
+                    />
+                  )}
+                  <span>Services</span>
+                  <ChevronDown
+                    size={14}
+                    className={cn(
+                      'transition-transform duration-200',
+                      openMenu === 'services' && 'rotate-180'
+                    )}
+                  />
+                </button>
 
-              {/* Desktop Dropdowns */}
-              {link.isDropdown && (
                 <AnimatePresence>
-                  {activeDropdown === link.name && (
+                  {openMenu === 'services' && (
                     <motion.div
-                      variants={dropdownVariants}
-                      initial="hidden"
-                      animate="visible"
-                      exit="exit"
-                      className={cn(
-                        "absolute top-[calc(100%+16px)] left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-2xl rounded-[28px] shadow-[0_40px_80px_-20px_rgba(37,99,235,0.08)] border border-blue-100/50 overflow-hidden z-50 p-2",
-                        link.type === 'mega' ? "w-[660px]" : "w-[300px]"
-                      )}
+                      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute top-[calc(100%+14px)] left-0 w-[620px] rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200/80 shadow-[0_32px_70px_-20px_rgba(11,21,40,0.22)] p-3 z-50"
                     >
-                      {link.type === 'mega' ? (
-                        /* MEGA MENU (Unified Grid Layout) */
-                        <div className="p-2 grid grid-cols-2 gap-2">
-                          {[ { ...link.featured, isFeatured: true }, ...link.items ].map((item, idx) => {
-                            const totalItems = link.items.length + 1;
-                            const isOdd = totalItems % 2 !== 0;
-                            const isFullWidth = idx === 0 && isOdd;
-
-                            return (
-                              <RouterLink
-                                key={item.name}
-                                to={item.path}
-                                onClick={() => setActiveDropdown(null)}
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {SERVICES_NAV.map((item) => {
+                          const Icon = SERVICE_ICONS[item.path] || Sparkles;
+                          const isActive = location.pathname === item.path;
+                          const isBuilder = item.path === '/build';
+                          return (
+                            <RouterLink
+                              key={item.path}
+                              to={item.path}
+                              onClick={closeAllMenus}
+                              className={cn(
+                                'group flex items-start gap-3.5 p-3.5 rounded-2xl transition-all border',
+                                isBuilder &&
+                                  'col-span-2 bg-electric-soft/50 border-electric/15 hover:bg-electric-soft',
+                                !isBuilder &&
+                                  (isActive
+                                    ? 'bg-electric-soft/70 border-electric/20'
+                                    : 'border-transparent hover:bg-slate-50 hover:border-slate-200/70')
+                              )}
+                            >
+                              <div
                                 className={cn(
-                                  "group flex items-start gap-4 p-4 rounded-2xl hover:bg-blue-50/60 transition-all duration-300 border border-transparent hover:border-blue-100/60",
-                                  isFullWidth ? "col-span-2 bg-gradient-to-r from-blue-50/30 via-transparent to-transparent" : "col-span-1"
+                                  'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-200 group-hover:scale-105',
+                                  isActive || isBuilder
+                                    ? 'bg-electric text-white border-electric'
+                                    : 'bg-slate-50 text-electric border-slate-200/80 group-hover:bg-electric group-hover:text-white group-hover:border-electric'
                                 )}
                               >
-                                <div className={cn(
-                                  "w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 shadow-sm border",
-                                  item.isFeatured 
-                                    ? "bg-blue-600 text-white border-blue-500 shadow-blue-500/20 group-hover:scale-105 group-hover:shadow-blue-500/40" 
-                                    : "bg-white text-blue-600 border-slate-100 group-hover:bg-blue-100 group-hover:scale-105 group-hover:border-blue-200"
-                                )}>
-                                  <item.icon size={22} className={item.isFeatured ? "" : "opacity-80 group-hover:opacity-100"} />
+                                <Icon size={18} />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="font-heading font-bold text-sm text-navy group-hover:text-electric transition-colors">
+                                    {item.name}
+                                  </span>
+                                  <ArrowUpRight
+                                    size={14}
+                                    className="text-slate-400 group-hover:text-electric group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                                  />
                                 </div>
-                                <div className="flex flex-col flex-1 justify-center">
-                                  <div className="flex items-center gap-2 mb-1">
-                                    <span className="font-bold text-[15px] text-navy group-hover:text-blue-700 transition-colors">{item.name}</span>
-                                    {item.badge && (
-                                      <span className="text-[9px] font-bold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-md uppercase tracking-wider">
-                                        {item.badge}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <span className="text-[13px] text-navy/60 font-medium leading-relaxed">{item.desc}</span>
+                                <p className="text-xs text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
+                                  {item.desc}
+                                </p>
+                              </div>
+                            </RouterLink>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <RouterLink
+                to="/work"
+                onClick={closeAllMenus}
+                className={cn(
+                  'relative px-3.5 py-2 rounded-full text-sm font-semibold transition-colors whitespace-nowrap',
+                  location.pathname === '/work'
+                    ? 'text-electric'
+                    : 'text-navy/75 hover:text-navy hover:bg-slate-100/70'
+                )}
+              >
+                {location.pathname === '/work' && !openMenu && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-electric-soft -z-10"
+                  />
+                )}
+                Our work
+              </RouterLink>
+
+              {/* LogKaro Dropdown: Product Info + Direct Login */}
+              <div
+                className="relative"
+                onMouseEnter={() => openDropdown('logkaro')}
+                onMouseLeave={closeDropdown}
+              >
+                <RouterLink
+                  to="/logkaro"
+                  onClick={closeAllMenus}
+                  className={cn(
+                    'relative px-3.5 py-2 rounded-full text-sm font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap',
+                    isLogKaroRoute || openMenu === 'logkaro'
+                      ? 'text-electric'
+                      : 'text-navy/75 hover:text-navy'
+                  )}
+                >
+                  {(isLogKaroRoute || openMenu === 'logkaro') && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-electric-soft -z-10"
+                    />
+                  )}
+                  <span>LogKaro</span>
+                  <ChevronDown
+                    size={14}
+                    className={cn(
+                      'transition-transform duration-200',
+                      openMenu === 'logkaro' && 'rotate-180'
+                    )}
+                  />
+                </RouterLink>
+
+                <AnimatePresence>
+                  {openMenu === 'logkaro' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute top-[calc(100%+14px)] left-1/2 -translate-x-1/2 w-[320px] rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200/80 shadow-[0_32px_70px_-20px_rgba(11,21,40,0.22)] p-3 z-50 space-y-1.5"
+                    >
+                      <RouterLink
+                        to="/logkaro"
+                        onClick={closeAllMenus}
+                        className="group flex items-start gap-3 p-3 rounded-2xl hover:bg-electric-soft/70 transition-colors"
+                      >
+                        <div className="w-10 h-10 rounded-xl bg-electric-soft text-electric flex items-center justify-center shrink-0 group-hover:bg-electric group-hover:text-white transition-colors">
+                          <Truck size={18} />
+                        </div>
+                        <div>
+                          <div className="font-heading font-bold text-sm text-navy group-hover:text-electric">
+                            About LogKaro
+                          </div>
+                          <p className="text-xs text-slate-500 mt-0.5">
+                            Fleet dispatch, driver duties, compliance &amp; owner balances.
+                          </p>
+                        </div>
+                      </RouterLink>
+
+                      <a
+                        href={COMPANY_INFO.logkaroLoginUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeAllMenus}
+                        className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-navy text-white hover:bg-electric transition-colors"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <LogIn size={18} />
+                          </div>
+                          <div>
+                            <div className="font-heading font-bold text-sm">
+                              Direct LogKaro Login
+                            </div>
+                            <p className="text-[11px] text-slate-300">
+                              logkaro.com/login
+                            </p>
+                          </div>
+                        </div>
+                        <ArrowUpRight size={16} />
+                      </a>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {primaryLinks
+                .filter((item) => item.path !== '/work')
+                .map((item) => {
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <RouterLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={closeAllMenus}
+                      className={cn(
+                        'relative px-3.5 py-2 rounded-full text-sm font-semibold transition-colors whitespace-nowrap',
+                        isActive
+                          ? 'text-electric'
+                          : 'text-navy/75 hover:text-navy hover:bg-slate-100/70'
+                      )}
+                    >
+                      {isActive && !openMenu && (
+                        <motion.span
+                          layoutId="nav-active-pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-electric-soft -z-10"
+                        />
+                      )}
+                      {item.name}
+                    </RouterLink>
+                  );
+                })}
+            </div>
+
+            {/* Desktop CTA + Mobile Toggle */}
+            <div className="flex items-center gap-2.5">
+              <a
+                href={COMPANY_INFO.logkaroLoginUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white text-navy font-semibold text-xs hover:border-electric/40 hover:text-electric transition-all whitespace-nowrap"
+              >
+                <LogIn size={14} />
+                <span>LogKaro Login</span>
+              </a>
+
+              <RouterLink
+                to="/contact"
+                onClick={closeAllMenus}
+                className="group inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-electric text-white font-semibold text-xs sm:text-sm hover:bg-electric-deep hover:-translate-y-0.5 transition-all shadow-md shadow-electric/25 whitespace-nowrap"
+              >
+                <span>Let’s talk</span>
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </RouterLink>
+
+              <button
+                type="button"
+                aria-controls="mobile-nav"
+                aria-expanded={isMobileMenuOpen}
+                aria-label="Menu"
+                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                className="lg:hidden w-10 h-10 rounded-full bg-slate-100 text-navy flex items-center justify-center hover:bg-slate-200 transition-colors"
+              >
+                {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        {/* Mobile Menu Drawer */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              id="mobile-nav"
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+              className="lg:hidden pointer-events-auto mt-2 mx-auto max-w-7xl rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-2xl overflow-hidden"
+            >
+              <div className="p-5 max-h-[75vh] overflow-y-auto space-y-3">
+                {/* Mobile Services Accordion */}
+                <div className="border-b border-slate-100 pb-3">
+                  <button
+                    type="button"
+                    onClick={() => setMobileServicesOpen((prev) => !prev)}
+                    className="w-full flex items-center justify-between py-2 text-base font-heading font-bold text-navy"
+                  >
+                    <span>Services</span>
+                    <ChevronDown
+                      size={18}
+                      className={cn(
+                        'transition-transform',
+                        mobileServicesOpen && 'rotate-180 text-electric'
+                      )}
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {mobileServicesOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pt-2 space-y-1.5">
+                          {SERVICES_NAV.map((item) => {
+                            const Icon = SERVICE_ICONS[item.path] || Sparkles;
+                            return (
+                              <RouterLink
+                                key={item.path}
+                                to={item.path}
+                                onClick={closeAllMenus}
+                                className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-electric-soft transition-colors"
+                              >
+                                <div className="w-8 h-8 rounded-lg bg-electric-soft text-electric flex items-center justify-center shrink-0">
+                                  <Icon size={16} />
                                 </div>
+                                <span className="text-sm font-semibold text-navy">
+                                  {item.name}
+                                </span>
                               </RouterLink>
                             );
                           })}
                         </div>
-                      ) : (
-                        /* SIMPLE DROPDOWN (Services) */
-                        <div className="flex flex-col gap-1 p-2">
-                           <span className="text-[9px] font-bold text-navy/40 uppercase tracking-[0.2em] px-3 pb-2 pt-2 block">Our Services</span>
-                          {link.items.map((item) => (
-                            <motion.div key={item.name} variants={itemVariants}>
-                              <RouterLink
-                                to={item.path}
-                                onClick={() => setActiveDropdown(null)}
-                                className="group flex items-center gap-4 p-3 rounded-2xl hover:bg-blue-50/50 transition-all duration-300 border border-transparent hover:border-blue-100/50"
-                              >
-                                <div className="w-10 h-10 rounded-xl bg-slate-50 text-slate-500 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-blue-100 group-hover:text-blue-600 transition-all duration-300 shadow-sm border border-slate-100 group-hover:border-blue-200">
-                                  <item.icon size={18} className="opacity-80 group-hover:opacity-100 transition-opacity" />
-                                </div>
-                                <div className="flex flex-col">
-                                  <span className="font-bold text-sm text-navy group-hover:text-blue-600 transition-colors">{item.name}</span>
-                                  {item.desc && <span className="text-xs text-navy/50 mt-0.5 font-medium">{item.desc}</span>}
-                                </div>
-                              </RouterLink>
-                            </motion.div>
-                          ))}
-                        </div>
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              )}
-            </div>
-          ))}
-        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
 
-        {/* CTA Button */}
-        <div className="hidden lg:flex items-center gap-4">
-          <RouterLink to="/contact" className="btn-primary flex items-center gap-2 group px-6 py-2.5 shadow-lg shadow-electric/20 hover:shadow-electric/40 transition-all rounded-full">
-            Get Consultation
-            <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
-          </RouterLink>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button
-          className="lg:hidden p-2 bg-black/5 rounded-full text-navy hover:bg-black/10 transition-colors z-50 relative"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            variants={mobileMenuVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            className="lg:hidden absolute top-[calc(100%+10px)] left-0 w-[calc(100vw-32px)] ml-4 sm:ml-6 sm:w-[calc(100vw-48px)] bg-white/95 backdrop-blur-xl border border-black/10 rounded-2xl shadow-2xl overflow-hidden z-50"
-          >
-            <div className="container mx-auto px-6 py-6 flex flex-col gap-5 max-h-[75vh] overflow-y-auto hide-scrollbar">
-              {navLinks.map((link) => (
-                <div key={link.name} className="border-b border-black/5 pb-3 last:border-0">
-                  <div
-                    className="flex justify-between items-center cursor-pointer group"
-                    onClick={() => link.isDropdown ? toggleMobileDropdown(link.name) : (setIsMobileMenuOpen(false))}
+                {/* Primary Mobile Links */}
+                <div className="space-y-1">
+                  <RouterLink
+                    to="/logkaro"
+                    onClick={closeAllMenus}
+                    className={cn(
+                      'block py-2.5 px-2 rounded-xl text-base font-heading font-bold',
+                      isLogKaroRoute
+                        ? 'bg-electric-soft text-electric'
+                        : 'text-navy hover:bg-slate-50'
+                    )}
                   >
+                    LogKaro (About Fleet CRM)
+                  </RouterLink>
+
+                  <a
+                    href={COMPANY_INFO.logkaroLoginUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeAllMenus}
+                    className="flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-bold bg-navy text-white"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <LogIn size={16} />
+                      Direct LogKaro Login
+                    </span>
+                    <ArrowUpRight size={16} />
+                  </a>
+
+                  {primaryLinks.map((item) => (
                     <RouterLink
-                      to={link.isDropdown ? (link.path || '#') : link.path}
+                      key={item.path}
+                      to={item.path}
+                      onClick={closeAllMenus}
                       className={cn(
-                        "text-lg font-heading font-bold transition-colors flex items-center gap-3",
-                        location.pathname === link.path ? "text-electric" : "text-navy"
+                        'block py-2.5 px-2 rounded-xl text-base font-heading font-bold',
+                        location.pathname === item.path
+                          ? 'bg-electric-soft text-electric'
+                          : 'text-navy hover:bg-slate-50'
                       )}
                     >
-                      {link.name}
-                      {link.type === 'mega' && (
-                        <span className="text-[10px] bg-gradient-to-r from-purple-500 to-electric text-white px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
-                          Hot
-                        </span>
-                      )}
+                      {item.name}
                     </RouterLink>
-                    {link.isDropdown && (
-                      <div className={cn("p-1.5 rounded-full bg-black/5 transition-transform duration-300", mobileDropdownOpen === link.name && "rotate-180 bg-electric/10 text-electric")}>
-                        <ChevronDown size={18} />
-                      </div>
-                    )}
-                  </div>
-                  
-                  {/* Mobile Dropdown Items */}
-                  {link.isDropdown && (
-                    <AnimatePresence>
-                      {mobileDropdownOpen === link.name && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="flex flex-col gap-2 pt-3 pb-1">
-                            {link.type === 'mega' && (
-                              <RouterLink
-                                to={link.featured.path}
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                className="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-purple-100"
-                              >
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-md">
-                                  <link.featured.icon size={20} />
-                                </div>
-                                <div>
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-bold text-navy text-sm">{link.featured.name}</span>
-                                    <span className="text-[8px] bg-electric text-white px-1 py-0.5 rounded font-bold uppercase">{link.featured.badge}</span>
-                                  </div>
-                                  <span className="text-[11px] text-navy/60 mt-0.5 block">{link.featured.desc}</span>
-                                </div>
-                              </RouterLink>
-                            )}
-                            
-                            {link.items.map((item) => (
-                              <RouterLink
-                                key={item.name}
-                                to={item.path}
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-black/5 transition-colors"
-                              >
-                                <div className="w-8 h-8 rounded-lg bg-black/5 text-navy/60 flex items-center justify-center shrink-0">
-                                  <item.icon size={16} />
-                                </div>
-                                <div className="flex flex-col">
-                                  <span className="font-bold text-[13px] text-navy">{item.name}</span>
-                                  {item.desc && <span className="text-[11px] text-navy/50">{item.desc}</span>}
-                                </div>
-                              </RouterLink>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  )}
+                  ))}
                 </div>
-              ))}
-              
-              <RouterLink
-                to="/contact"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="btn-primary text-center py-3.5 mt-2 shadow-xl shadow-electric/20 rounded-xl font-bold"
-              >
-                Get IT Consultation
-              </RouterLink>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
-    </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </header>
   );
 };
 

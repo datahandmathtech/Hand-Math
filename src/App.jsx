@@ -1,67 +1,165 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Suspense, lazy } from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from 'react-router-dom';
+import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
 import Navbar from './sections/Navbar';
 import Footer from './sections/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollReset from './components/ScrollReset';
 import LoadingScreen from './components/LoadingScreen';
+import WhatsappButton from './components/WhatsappButton';
 
 // Lazy load pages
 const Home = lazy(() => import('./pages/Home'));
-const LogKaro = lazy(() => import('./pages/LogKaro'));
-const Services = lazy(() => import('./pages/Services'));
-const About = lazy(() => import('./pages/About'));
-const Portfolio = lazy(() => import('./pages/Portfolio'));
-const WebsiteShowcase = lazy(() => import('./pages/WebsiteShowcase'));
-const Blog = lazy(() => import('./pages/Blog'));
+const ServiceOfferingPage = lazy(() => import('./pages/ServiceOfferingPage'));
+const Reports = lazy(() => import('./pages/Reports'));
+const Industries = lazy(() => import('./pages/Industries'));
+const BuildSoftware = lazy(() => import('./pages/BuildSoftware'));
+const Work = lazy(() => import('./pages/Work'));
+const Startups = lazy(() => import('./pages/Startups'));
+const Founder = lazy(() => import('./pages/Founder'));
+const Story = lazy(() => import('./pages/Story'));
 const Contact = lazy(() => import('./pages/Contact'));
-const WebDevelopment = lazy(() => import('./pages/WebDevelopment'));
-const AppDevelopment = lazy(() => import('./pages/AppDevelopment'));
-const AIAutomation = lazy(() => import('./pages/AIAutomation'));
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const WebsiteShowcase = lazy(() => import('./pages/WebsiteShowcase'));
+const LogKaro = lazy(() => import('./pages/LogKaro'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const SoftwareDefine = lazy(() => import('./pages/SoftwareDefine'));
-const Workflow = lazy(() => import('./pages/Workflow'));
-const Features = lazy(() => import('./pages/Features'));
-const Pricing = lazy(() => import('./pages/Pricing'));
-const Products = lazy(() => import('./pages/Products'));
-const KnowledgeBase = lazy(() => import('./pages/KnowledgeBase'));
-const LogKaroGuide = lazy(() => import('./pages/LogKaroGuide'));
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/index.html" element={<Navigate to="/" replace />} />
+
+          {/* Services */}
+          <Route
+            path="/software"
+            element={<ServiceOfferingPage serviceKey="software" />}
+          />
+          <Route
+            path="/software.html"
+            element={<Navigate to="/software" replace />}
+          />
+
+          <Route
+            path="/automation"
+            element={<ServiceOfferingPage serviceKey="automation" />}
+          />
+          <Route
+            path="/automation.html"
+            element={<Navigate to="/automation" replace />}
+          />
+
+          <Route
+            path="/websites"
+            element={<ServiceOfferingPage serviceKey="websites" />}
+          />
+          <Route
+            path="/websites.html"
+            element={<Navigate to="/websites" replace />}
+          />
+
+          <Route
+            path="/growth"
+            element={<ServiceOfferingPage serviceKey="growth" />}
+          />
+          <Route
+            path="/growth.html"
+            element={<Navigate to="/growth" replace />}
+          />
+
+          {/* Interactive Tools & Core Content Pages */}
+          <Route path="/reports" element={<Reports />} />
+          <Route
+            path="/reports.html"
+            element={<Navigate to="/reports" replace />}
+          />
+
+          <Route path="/industries" element={<Industries />} />
+          <Route
+            path="/industries.html"
+            element={<Navigate to="/industries" replace />}
+          />
+
+          <Route path="/build" element={<BuildSoftware />} />
+          <Route
+            path="/build.html"
+            element={<Navigate to="/build" replace />}
+          />
+
+          <Route path="/work" element={<Work />} />
+          <Route
+            path="/work.html"
+            element={<Navigate to="/work" replace />}
+          />
+
+          <Route path="/startups" element={<Startups />} />
+          <Route
+            path="/startups.html"
+            element={<Navigate to="/startups" replace />}
+          />
+
+          <Route path="/founder" element={<Founder />} />
+          <Route
+            path="/founder.html"
+            element={<Navigate to="/founder" replace />}
+          />
+
+          <Route path="/story" element={<Story />} />
+          <Route
+            path="/story.html"
+            element={<Navigate to="/story" replace />}
+          />
+
+          <Route path="/contact" element={<Contact />} />
+          <Route
+            path="/contact.html"
+            element={<Navigate to="/contact" replace />}
+          />
+
+          {/* Flagship Product & Preserved Demo Showcase */}
+          <Route path="/logkaro" element={<LogKaro />} />
+          <Route path="/website-demos" element={<WebsiteShowcase />} />
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
 
 function App() {
   return (
-    <Router>
-      <ScrollReset />
-      <div className="min-h-screen bg-offwhite text-navy font-body selection:bg-electric selection:text-white overflow-x-hidden">
-        <Suspense fallback={<LoadingScreen />}>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <ScrollReset />
+        <div className="min-h-screen bg-offwhite text-navy font-body selection:bg-electric selection:text-white overflow-x-hidden flex flex-col">
           <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/logkaro" element={<LogKaro />} />
-            <Route path="/logkaro/software-define" element={<SoftwareDefine />} />
-            <Route path="/logkaro/workflow" element={<Workflow />} />
-            <Route path="/logkaro/features" element={<Features />} />
-            <Route path="/logkaro/pricing" element={<Pricing />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/services/web-development" element={<WebDevelopment />} />
-            <Route path="/services/app-development" element={<AppDevelopment />} />
-            <Route path="/services/ai-automation" element={<AIAutomation />} />
-            <Route path="/services/:id" element={<ServiceDetail />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/websites" element={<WebsiteShowcase />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/knowledge-base" element={<KnowledgeBase />} />
-            <Route path="/knowledge-base/logkaro-fleet-management" element={<LogKaroGuide />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <div className="flex-1">
+            <Suspense fallback={<LoadingScreen />}>
+              <AnimatedRoutes />
+            </Suspense>
+          </div>
           <Footer />
           <ScrollToTop />
-        </Suspense>
-      </div>
-    </Router>
+          <WhatsappButton />
+        </div>
+      </Router>
+    </MotionConfig>
   );
 }
 

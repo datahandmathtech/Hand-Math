@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#0F172A',
-          light: '#1E293B',
-          dark: '#020617',
+          DEFAULT: '#0B1528',
+          light: '#16243E',
+          dark: '#060D1A',
         },
         offwhite: {
           DEFAULT: '#F8FAFC',
@@ -18,17 +18,25 @@ export default {
           dark: '#F1F5F9',
         },
         electric: {
-          DEFAULT: '#2563EB',
-          glow: 'rgba(37, 99, 235, 0.3)',
+          DEFAULT: '#1E4FF0',
+          deep: '#1034A6',
+          soft: '#EFF4FF',
+          glow: 'rgba(30, 79, 240, 0.25)',
+        },
+        amberbrand: {
+          DEFAULT: '#FFC42F',
+          deep: '#D97706',
         },
         gold: {
-          DEFAULT: '#64748B', // Repurposing for secondary text
-          glow: 'rgba(100, 116, 139, 0.3)',
+          DEFAULT: '#475569',
+          glow: 'rgba(71, 85, 105, 0.25)',
         }
       },
       fontFamily: {
-        heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', '"DM"', 'sans-serif'],
+        body: ['"DM"', 'Inter', 'sans-serif'],
+        signature: ['"Pen"', 'cursive'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
@@ -37,11 +45,11 @@ export default {
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
+          '50%': { transform: 'translateY(-14px)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 5px rgba(37, 99, 235, 0.1)' },
-          '100%': { boxShadow: '0 0 20px rgba(37, 99, 235, 0.4)' },
+          '0%': { boxShadow: '0 0 5px rgba(30, 79, 240, 0.1)' },
+          '100%': { boxShadow: '0 0 24px rgba(30, 79, 240, 0.35)' },
         }
       }
     },
