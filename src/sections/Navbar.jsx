@@ -14,7 +14,6 @@ import {
   Building2,
   Hammer,
   Sparkles,
-  Truck,
   LogIn,
 } from 'lucide-react';
 import { cn } from '../utils/cn';
@@ -34,7 +33,7 @@ const SERVICE_ICONS = {
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState(null); // 'services' | 'logkaro' | null
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const location = useLocation();
   const closeTimeoutRef = useRef(null);
@@ -48,7 +47,7 @@ const Navbar = () => {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setOpenMenu(null);
+        setServicesOpen(false);
         setIsMobileMenuOpen(false);
       }
     };
@@ -57,24 +56,24 @@ const Navbar = () => {
   }, []);
 
   const isServiceRoute = SERVICES_NAV.some((item) => item.path === location.pathname);
-  const isLogKaroRoute = location.pathname.startsWith('/logkaro');
 
-  const openDropdown = (name) => {
+  const openDropdown = () => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
-    setOpenMenu(name);
+    setServicesOpen(true);
   };
 
   const closeDropdown = () => {
-    closeTimeoutRef.current = setTimeout(() => setOpenMenu(null), 140);
+    closeTimeoutRef.current = setTimeout(() => setServicesOpen(false), 140);
   };
 
   const closeAllMenus = () => {
-    setOpenMenu(null);
+    setServicesOpen(false);
     setIsMobileMenuOpen(false);
   };
 
   const primaryLinks = [
     { name: 'Our work', path: '/work' },
+    { name: 'LogKaro', path: '/logkaro' },
     { name: 'Startups', path: '/startups' },
     { name: 'Founder’s Desk', path: '/founder' },
     { name: 'Our story', path: '/story' },
@@ -130,23 +129,21 @@ const Navbar = () => {
               {/* Services Mega Dropdown */}
               <div
                 className="relative"
-                onMouseEnter={() => openDropdown('services')}
+                onMouseEnter={openDropdown}
                 onMouseLeave={closeDropdown}
               >
                 <button
                   type="button"
-                  onClick={() =>
-                    setOpenMenu((prev) => (prev === 'services' ? null : 'services'))
-                  }
-                  aria-expanded={openMenu === 'services'}
+                  onClick={() => setServicesOpen((prev) => !prev)}
+                  aria-expanded={servicesOpen}
                   className={cn(
                     'relative px-3.5 py-2 rounded-full text-sm font-semibold inline-flex items-center gap-1.5 transition-colors',
-                    isServiceRoute || openMenu === 'services'
+                    isServiceRoute || servicesOpen
                       ? 'text-electric'
                       : 'text-navy/75 hover:text-navy'
                   )}
                 >
-                  {(isServiceRoute || openMenu === 'services') && (
+                  {(isServiceRoute || servicesOpen) && (
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
@@ -158,13 +155,13 @@ const Navbar = () => {
                     size={14}
                     className={cn(
                       'transition-transform duration-200',
-                      openMenu === 'services' && 'rotate-180'
+                      servicesOpen && 'rotate-180'
                     )}
                   />
                 </button>
 
                 <AnimatePresence>
-                  {openMenu === 'services' && (
+                  {servicesOpen && (
                     <motion.div
                       initial={{ opacity: 0, y: 12, scale: 0.97 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -225,140 +222,31 @@ const Navbar = () => {
                 </AnimatePresence>
               </div>
 
-              <RouterLink
-                to="/work"
-                onClick={closeAllMenus}
-                className={cn(
-                  'relative px-3.5 py-2 rounded-full text-sm font-semibold transition-colors whitespace-nowrap',
-                  location.pathname === '/work'
-                    ? 'text-electric'
-                    : 'text-navy/75 hover:text-navy hover:bg-slate-100/70'
-                )}
-              >
-                {location.pathname === '/work' && !openMenu && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-electric-soft -z-10"
-                  />
-                )}
-                Our work
-              </RouterLink>
-
-              {/* LogKaro Dropdown: Product Info + Direct Login */}
-              <div
-                className="relative"
-                onMouseEnter={() => openDropdown('logkaro')}
-                onMouseLeave={closeDropdown}
-              >
-                <RouterLink
-                  to="/logkaro"
-                  onClick={closeAllMenus}
-                  className={cn(
-                    'relative px-3.5 py-2 rounded-full text-sm font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap',
-                    isLogKaroRoute || openMenu === 'logkaro'
-                      ? 'text-electric'
-                      : 'text-navy/75 hover:text-navy'
-                  )}
-                >
-                  {(isLogKaroRoute || openMenu === 'logkaro') && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-electric-soft -z-10"
-                    />
-                  )}
-                  <span>LogKaro</span>
-                  <ChevronDown
-                    size={14}
+              {primaryLinks.map((item) => {
+                const isActive = location.pathname === item.path;
+                return (
+                  <RouterLink
+                    key={item.path}
+                    to={item.path}
+                    onClick={closeAllMenus}
                     className={cn(
-                      'transition-transform duration-200',
-                      openMenu === 'logkaro' && 'rotate-180'
+                      'relative px-3.5 py-2 rounded-full text-sm font-semibold transition-colors whitespace-nowrap',
+                      isActive
+                        ? 'text-electric'
+                        : 'text-navy/75 hover:text-navy hover:bg-slate-100/70'
                     )}
-                  />
-                </RouterLink>
-
-                <AnimatePresence>
-                  {openMenu === 'logkaro' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 12, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-[calc(100%+14px)] left-1/2 -translate-x-1/2 w-[320px] rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200/80 shadow-[0_32px_70px_-20px_rgba(11,21,40,0.22)] p-3 z-50 space-y-1.5"
-                    >
-                      <RouterLink
-                        to="/logkaro"
-                        onClick={closeAllMenus}
-                        className="group flex items-start gap-3 p-3 rounded-2xl hover:bg-electric-soft/70 transition-colors"
-                      >
-                        <div className="w-10 h-10 rounded-xl bg-electric-soft text-electric flex items-center justify-center shrink-0 group-hover:bg-electric group-hover:text-white transition-colors">
-                          <Truck size={18} />
-                        </div>
-                        <div>
-                          <div className="font-heading font-bold text-sm text-navy group-hover:text-electric">
-                            About LogKaro
-                          </div>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Fleet dispatch, driver duties, compliance &amp; owner balances.
-                          </p>
-                        </div>
-                      </RouterLink>
-
-                      <a
-                        href={COMPANY_INFO.logkaroLoginUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={closeAllMenus}
-                        className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-navy text-white hover:bg-electric transition-colors"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                            <LogIn size={18} />
-                          </div>
-                          <div>
-                            <div className="font-heading font-bold text-sm">
-                              Direct LogKaro Login
-                            </div>
-                            <p className="text-[11px] text-slate-300">
-                              logkaro.com/login
-                            </p>
-                          </div>
-                        </div>
-                        <ArrowUpRight size={16} />
-                      </a>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {primaryLinks
-                .filter((item) => item.path !== '/work')
-                .map((item) => {
-                  const isActive = location.pathname === item.path;
-                  return (
-                    <RouterLink
-                      key={item.path}
-                      to={item.path}
-                      onClick={closeAllMenus}
-                      className={cn(
-                        'relative px-3.5 py-2 rounded-full text-sm font-semibold transition-colors whitespace-nowrap',
-                        isActive
-                          ? 'text-electric'
-                          : 'text-navy/75 hover:text-navy hover:bg-slate-100/70'
-                      )}
-                    >
-                      {isActive && !openMenu && (
-                        <motion.span
-                          layoutId="nav-active-pill"
-                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-electric-soft -z-10"
-                        />
-                      )}
-                      {item.name}
-                    </RouterLink>
-                  );
-                })}
+                  >
+                    {isActive && !servicesOpen && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-electric-soft -z-10"
+                      />
+                    )}
+                    {item.name}
+                  </RouterLink>
+                );
+              })}
             </div>
 
             {/* Desktop CTA + Mobile Toggle */}
@@ -463,33 +351,6 @@ const Navbar = () => {
 
                 {/* Primary Mobile Links */}
                 <div className="space-y-1">
-                  <RouterLink
-                    to="/logkaro"
-                    onClick={closeAllMenus}
-                    className={cn(
-                      'block py-2.5 px-2 rounded-xl text-base font-heading font-bold',
-                      isLogKaroRoute
-                        ? 'bg-electric-soft text-electric'
-                        : 'text-navy hover:bg-slate-50'
-                    )}
-                  >
-                    LogKaro (About Fleet CRM)
-                  </RouterLink>
-
-                  <a
-                    href={COMPANY_INFO.logkaroLoginUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={closeAllMenus}
-                    className="flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-bold bg-navy text-white"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <LogIn size={16} />
-                      Direct LogKaro Login
-                    </span>
-                    <ArrowUpRight size={16} />
-                  </a>
-
                   {primaryLinks.map((item) => (
                     <RouterLink
                       key={item.path}
@@ -505,6 +366,20 @@ const Navbar = () => {
                       {item.name}
                     </RouterLink>
                   ))}
+
+                  <a
+                    href={COMPANY_INFO.logkaroLoginUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeAllMenus}
+                    className="flex items-center justify-between py-2.5 px-3 mt-2 rounded-xl text-sm font-bold bg-navy text-white"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <LogIn size={16} />
+                      LogKaro Login
+                    </span>
+                    <ArrowUpRight size={16} />
+                  </a>
                 </div>
               </div>
             </motion.div>

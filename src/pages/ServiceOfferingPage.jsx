@@ -1,6 +1,6 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, Box } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Box, CheckCircle2, XCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import SectionTag from '../components/SectionTag';
 import AnimatedText from '../components/AnimatedText';
@@ -104,6 +104,52 @@ const ServiceOfferingPage = ({ serviceKey }) => {
       {/* Live Interactive 3D Website Demos directly on /websites */}
       {serviceKey === 'websites' && <LiveWebsiteDemosSection />}
 
+      {/* Deliverables & Capabilities (6 Cards) */}
+      {page.deliverables && (
+        <section className="py-20 bg-white border-t border-slate-200/70">
+          <div className="container">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              className="max-w-3xl mb-12 space-y-3"
+            >
+              <SectionTag>What we deliver</SectionTag>
+              <h2 className="text-3xl sm:text-5xl font-heading font-bold text-navy tracking-tight">
+                {page.deliverablesTitle}
+              </h2>
+              {page.deliverablesSubtitle && (
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                  {page.deliverablesSubtitle}
+                </p>
+              )}
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {page.deliverables.map((item, idx) => (
+                <SpotlightCard
+                  key={item.num}
+                  delay={idx * 0.05}
+                  className="bg-offwhite border border-slate-200/80 hover:bg-white hover:border-electric/40 hover:shadow-[0_24px_50px_-16px_rgba(30,79,240,0.16)]"
+                >
+                  <article className="p-7 flex flex-col gap-3.5 h-full">
+                    <span className="inline-flex w-fit font-mono text-xs font-bold tracking-[0.2em] text-electric bg-electric-soft px-3 py-1 rounded-full">
+                      {item.num}
+                    </span>
+                    <h3 className="text-xl font-heading font-bold text-navy">
+                      {item.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                      {item.description}
+                    </p>
+                  </article>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* How It Works */}
       <section className="py-20 bg-electric-soft/55 border-y border-slate-200/70">
         <div className="container">
@@ -142,6 +188,78 @@ const ServiceOfferingPage = ({ serviceKey }) => {
           </div>
         </div>
       </section>
+
+      {/* Before vs After Operational Shift */}
+      {page.beforeAfter && (
+        <section className="py-20 bg-white">
+          <div className="container">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              className="max-w-3xl mb-10 space-y-3"
+            >
+              <SectionTag>{page.beforeAfter.tag}</SectionTag>
+              <h2 className="text-3xl sm:text-4xl font-heading font-bold text-navy tracking-tight">
+                {page.beforeAfter.title}
+              </h2>
+            </motion.div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <motion.div
+                initial={{ opacity: 0, x: -18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45 }}
+                className="rounded-3xl bg-offwhite border border-slate-200/80 p-7 sm:p-8 space-y-5"
+              >
+                <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+                  <XCircle size={15} className="text-rose-500" />
+                  {page.beforeAfter.beforeTitle}
+                </span>
+                <ul className="space-y-3.5">
+                  {page.beforeAfter.beforeItems.map((line) => (
+                    <li
+                      key={line}
+                      className="flex items-start gap-3 text-sm sm:text-base text-slate-600 leading-relaxed"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400 mt-2.5 shrink-0" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45, delay: 0.08 }}
+                className="rounded-3xl bg-navy text-white border border-white/10 p-7 sm:p-8 space-y-5 shadow-xl"
+              >
+                <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amberbrand">
+                  <CheckCircle2 size={15} className="text-emerald-400" />
+                  {page.beforeAfter.afterTitle}
+                </span>
+                <ul className="space-y-3.5">
+                  {page.beforeAfter.afterItems.map((line) => (
+                    <li
+                      key={line}
+                      className="flex items-start gap-3 text-sm sm:text-base text-slate-200 leading-relaxed"
+                    >
+                      <CheckCircle2
+                        size={17}
+                        className="text-emerald-400 mt-1 shrink-0"
+                      />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <FAQSection faqs={page.faqs} title="Practical questions" />
 

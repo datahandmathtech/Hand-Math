@@ -145,6 +145,63 @@ export const SERVICE_PAGES = {
         { label: 'Dispatch', value: 'Awaiting inspection', tone: 'amber' },
       ],
     },
+    deliverablesTitle: 'What your custom system covers',
+    deliverablesSubtitle:
+      'Designed around your staff’s daily screens and the exact closing numbers you check at the end of the day.',
+    deliverables: [
+      {
+        num: '01',
+        title: 'Enquiry & Quotation Control',
+        description:
+          'Capture client requirements, track price revisions, manage rate approvals, and follow up on pending quotes without losing history.',
+      },
+      {
+        num: '02',
+        title: 'Order & Stage Tracking',
+        description:
+          'Follow every order from advance receipt through production or service execution, inspection holds, and final dispatch.',
+      },
+      {
+        num: '03',
+        title: 'Role-Based Team Permissions',
+        description:
+          'Give sales staff, factory supervisors, dispatch, and accounts only the screens and approval rights they need.',
+      },
+      {
+        num: '04',
+        title: 'Stock, Challans & Vendor Ledgers',
+        description:
+          'Connect material consumption, dispatch challans, vendor bills, and cash receipts directly to each active order.',
+      },
+      {
+        num: '05',
+        title: 'Exception & Override Alerts',
+        description:
+          'Flag price discounts, material shortages, delayed jobs, and unpaid invoices automatically before they become surprises.',
+      },
+      {
+        num: '06',
+        title: 'Owner Closing Reports',
+        description:
+          'Review daily sales, direct costs, contribution, and customer balances traced straight back to individual staff entries.',
+      },
+    ],
+    beforeAfter: {
+      tag: 'Operational shift',
+      title: 'From scattered registers to one source of truth',
+      beforeTitle: 'Before · Manual follow-up',
+      beforeItems: [
+        'Rates, advances, and order edits live in WhatsApp chats and notebooks.',
+        'Owners call three people to learn whether an order is ready or paid.',
+        'Discounts or part-deliveries slip past billing without an audit trail.',
+      ],
+      afterTitle: 'After · Handmath Custom ERP',
+      afterItems: [
+        'Every quotation, change request, and receipt sits against one order ID.',
+        'Team members update their own stage on web or mobile PWA in seconds.',
+        'Closing reports highlight overdue collections and real margins daily.',
+      ],
+    },
     stepsTitle: 'How it works',
     steps: [
       {
@@ -177,6 +234,16 @@ export const SERVICE_PAGES = {
         answer:
           'One typical transaction, a blank form or report, and the question you need answered. Please remove personal and confidential data.',
       },
+      {
+        question: 'Will my team need heavy training to use it?',
+        answer:
+          'No. Because we model the screens around your team’s actual sequence of work, staff usually see only the fields needed for their step.',
+      },
+      {
+        question: 'Can the software run on mobile phones as well as office PCs?',
+        answer:
+          'Yes. We build responsive web applications and lightweight mobile PWAs so supervisors, field staff, and owners can approve or update from anywhere.',
+      },
     ],
   },
   automation: {
@@ -198,6 +265,63 @@ export const SERVICE_PAGES = {
         { label: 'Duplicate check', value: 'Passed', tone: 'emerald' },
         { label: 'CRM record', value: 'Created', tone: 'indigo' },
         { label: 'Dispatch', value: 'Review needed', tone: 'amber' },
+      ],
+    },
+    deliverablesTitle: 'Where manual handoffs slow teams down',
+    deliverablesSubtitle:
+      'Reliable integrations remove duplicate typing while keeping human review over discounts, mismatches, and edge cases.',
+    deliverables: [
+      {
+        num: '01',
+        title: 'Lead & Booking Capture',
+        description:
+          'Send website forms, ad leads, and WhatsApp enquiries directly into your CRM or dispatch queue with source attribution.',
+      },
+      {
+        num: '02',
+        title: 'Duplicate & Data Validation',
+        description:
+          'Check phone numbers, GST details, dates, and mandatory fields automatically before a record enters your main register.',
+      },
+      {
+        num: '03',
+        title: 'ERP, Sheets & Billing Sync',
+        description:
+          'Keep order confirmations, invoices, and payment statuses synchronized across your operational apps and spreadsheets.',
+      },
+      {
+        num: '04',
+        title: 'Approval & Escalation Rules',
+        description:
+          'Route orders to the right branch or notify a manager automatically when a rate, credit limit, or schedule needs sign-off.',
+      },
+      {
+        num: '05',
+        title: 'Scheduled Exports & Imports',
+        description:
+          'When legacy software lacks live webhooks, run dependable scheduled CSV/Excel imports with clear reconciliation summaries.',
+      },
+      {
+        num: '06',
+        title: 'Failure Logs & Exception Queue',
+        description:
+          'Never lose an update silently—failed syncs and payment mismatches land in a clean review queue for staff action.',
+      },
+    ],
+    beforeAfter: {
+      tag: 'Automation impact',
+      title: 'Keep tools connected without losing oversight',
+      beforeTitle: 'Before · Copy-paste operations',
+      beforeItems: [
+        'Staff re-type website enquiries into Excel, WhatsApp groups, and billing tools.',
+        'Duplicate customer entries and missed follow-ups go unnoticed for days.',
+        'Nobody knows if a payment sync or webhook silently failed overnight.',
+      ],
+      afterTitle: 'After · Connected workflows & alerts',
+      afterItems: [
+        'Enquiries flow from web form to CRM and dispatch in seconds after validation.',
+        'Automated matching flags short payments and edge cases for human review.',
+        'Every transfer keeps a timestamped audit log with one-click retry.',
       ],
     },
     stepsTitle: 'How it works',
@@ -232,6 +356,16 @@ export const SERVICE_PAGES = {
         answer:
           'One typical transaction, a blank form or report, and the question you need answered. Please remove personal and confidential data.',
       },
+      {
+        question: 'What happens if an external API goes down temporarily?',
+        answer:
+          'We build retry queues and alert notifications so updates are never lost silently and staff can re-run or inspect exceptions immediately.',
+      },
+      {
+        question: 'Do we need to replace all our current spreadsheets first?',
+        answer:
+          'Not at all. We often bridge your existing website, forms, and sheets first so your team saves hours right away without disrupting daily work.',
+      },
     ],
   },
   websites: {
@@ -253,6 +387,63 @@ export const SERVICE_PAGES = {
         { label: 'Landing page', value: 'Route details', tone: 'blue' },
         { label: 'Form', value: 'Pickup & date', tone: 'indigo' },
         { label: 'Sales desk', value: 'Quote request', tone: 'emerald' },
+      ],
+    },
+    deliverablesTitle: 'What makes a business website convert',
+    deliverablesSubtitle:
+      'From clean responsive storefronts and interactive 3D product studios to focused staff dashboards.',
+    deliverables: [
+      {
+        num: '01',
+        title: 'Information Architecture',
+        description:
+          'Organize services, routes, and product catalogues around the exact questions buyers ask before picking up the phone.',
+      },
+      {
+        num: '02',
+        title: 'Actionable Enquiry Flows',
+        description:
+          'Replace vague "Contact us" boxes with short guided forms that capture route, quantity, city, or timeline cleanly.',
+      },
+      {
+        num: '03',
+        title: 'Interactive & 3D Product Studios',
+        description:
+          'Build bespoke WebGL showcases, interactive configurators, and visual lookbooks when customers need to inspect products live.',
+      },
+      {
+        num: '04',
+        title: 'Operational App UI/UX',
+        description:
+          'Simplify cluttered internal forms into step-by-step screens so office and field teams finish tasks without mistakes.',
+      },
+      {
+        num: '05',
+        title: 'Performance, SEO & Schema',
+        description:
+          'Fast page loads, semantic headings, clean mobile responsiveness, and structured JSON-LD metadata built in from launch.',
+      },
+      {
+        num: '06',
+        title: 'Measurement & Handover',
+        description:
+          'Wire analytics events for quote requests, phone taps, and WhatsApp enquiries so you know which pages drive business.',
+      },
+    ],
+    beforeAfter: {
+      tag: 'Design clarity',
+      title: 'Turn passive brochures into guided customer paths',
+      beforeTitle: 'Before · Generic brochure site',
+      beforeItems: [
+        'Visitors read generic slogans without understanding your exact services or process.',
+        'Enquiries arrive without route, budget, or basic project details.',
+        'Mobile layouts feel cramped and slow on standard cellular connections.',
+      ],
+      afterTitle: 'After · Purpose-built web experience',
+      afterItems: [
+        'Every landing page answers buyer questions and guides them to one clear action.',
+        'Structured forms pass complete context straight to your sales or WhatsApp desk.',
+        'Responsive React/Tailwind interfaces feel crisp across desktop, tablet, and phone.',
       ],
     },
     stepsTitle: 'How it works',
@@ -287,6 +478,16 @@ export const SERVICE_PAGES = {
         answer:
           'One typical transaction, a blank form or report, and the question you need answered. Please remove personal and confidential data.',
       },
+      {
+        question: 'Can you build interactive 3D or custom e-commerce experiences?',
+        answer:
+          'Yes—like our Royal Udaipur Pickles and KORA ATELIER WebGL showcases right above on this page, tailored to your brand and catalogue.',
+      },
+      {
+        question: 'Will the website work cleanly on mobile phones?',
+        answer:
+          'Every layout is built mobile-first and tested across mobile, tablet, and desktop breakpoints before going live.',
+      },
     ],
   },
   growth: {
@@ -309,6 +510,63 @@ export const SERVICE_PAGES = {
         { label: 'Qualified leads', value: '40', tone: 'indigo', mono: true },
         { label: 'New customers', value: '10', tone: 'emerald', mono: true },
         { label: 'Ad cost per customer', value: '₹3,000', tone: 'accent', mono: true },
+      ],
+    },
+    deliverablesTitle: 'Measurement-first growth systems',
+    deliverablesSubtitle:
+      'We connect ad clicks and search traffic directly to real enquiries and verified customer bookings.',
+    deliverables: [
+      {
+        num: '01',
+        title: 'Intent-Grouped Search Ads',
+        description:
+          'Separate high-intent buyer searches by service, route, and city so budget goes toward people ready to enquire.',
+      },
+      {
+        num: '02',
+        title: 'Dedicated Landing Pages',
+        description:
+          'Match each campaign to a fast, focused landing page instead of dumping paid clicks onto a generic homepage.',
+      },
+      {
+        num: '03',
+        title: 'GA4 & Tag Manager Tracking',
+        description:
+          'Configure accurate conversion events for quote forms, phone calls, and WhatsApp taps without double-counting.',
+      },
+      {
+        num: '04',
+        title: 'Sales-Verified Lead Attribution',
+        description:
+          'Track which campaign and search keyword generated qualified leads vs junk calls using your sales team’s feedback.',
+      },
+      {
+        num: '05',
+        title: 'Search Content & Local SEO',
+        description:
+          'Build structured regional and service pages that capture organic demand without relying solely on ad spend.',
+      },
+      {
+        num: '06',
+        title: 'Acquisition Economics Review',
+        description:
+          'Compare customer acquisition cost against average order margin before increasing spend or adding new regions.',
+      },
+    ],
+    beforeAfter: {
+      tag: 'Marketing clarity',
+      title: 'Measure paying customers, not vanity clicks',
+      beforeTitle: 'Before · Unverified ad spend',
+      beforeItems: [
+        'Agencies report impressions and click counts without linking them to sales.',
+        'All traffic lands on one generic page with low enquiry quality.',
+        'Budget increases happen blindly even when lead-to-order conversion drops.',
+      ],
+      afterTitle: 'After · Closed-loop growth',
+      afterItems: [
+        'Every campaign tracks cost per qualified lead and confirmed customer.',
+        'Focused landing pages match the buyer’s exact route, product, or city.',
+        'Weekly economics reviews identify poor-fit terms before scaling spend.',
       ],
     },
     stepsTitle: 'How it works',
@@ -342,6 +600,16 @@ export const SERVICE_PAGES = {
         question: 'What should I bring to the first call?',
         answer:
           'One typical transaction, a blank form or report, and the question you need answered. Please remove personal and confidential data.',
+      },
+      {
+        question: 'Do you set up Google Analytics and conversion tracking too?',
+        answer:
+          'Yes. Measurement comes before ad scaling—we configure GA4, Google Tag Manager, and form/call attribution alongside your landing pages.',
+      },
+      {
+        question: 'Can we start with one city or service line first?',
+        answer:
+          'Yes. Starting with your highest-margin service or core city lets us verify lead quality and unit economics before expanding.',
       },
     ],
   },

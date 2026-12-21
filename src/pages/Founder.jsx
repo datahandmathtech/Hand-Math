@@ -25,7 +25,7 @@ const Founder = () => {
       {/* Entry Header */}
       <section className="relative pt-36 sm:pt-40 pb-14 bg-offwhite overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-grid-blueprint opacity-65" />
-        <div className="container relative z-10 max-w-4xl">
+        <div className="container relative z-10 max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -33,10 +33,11 @@ const Founder = () => {
             className="space-y-5"
           >
             <SectionTag>Founder’s Desk</SectionTag>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-navy tracking-tight leading-[1.06]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-heading font-extrabold text-navy tracking-tight leading-[1.08]">
               <AnimatedText
                 text="From the desk of"
                 accentText="Rahul Gupta."
+                accentNoWrap
               />
             </h1>
             <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
@@ -120,7 +121,7 @@ const Founder = () => {
                   whileInView={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
                   viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-signature text-4xl sm:text-5xl text-electric leading-none inline-block"
+                  className="font-signature text-4xl sm:text-5xl text-electric leading-none inline-block whitespace-nowrap"
                 >
                   Rahul Gupta
                 </motion.div>
