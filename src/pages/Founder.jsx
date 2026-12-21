@@ -47,7 +47,7 @@ const Founder = () => {
       </section>
 
       {/* Road to 100 Band */}
-      <RoadTo100Section ctaLabel="Read my letter" scrollToLetter />
+      <RoadTo100Section ctaLabel="Read my letter" scrollToLetter showClientName />
 
       {/* Founder Letter */}
       <section id="letter" className="py-12 sm:py-14 bg-offwhite">

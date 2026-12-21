@@ -39,7 +39,7 @@ const HOME_MARQUEE_ITEMS = [
   'LogKaro Fleet CRM',
   'Owner Reports',
   'Free Startup Support',
-  'Road to 100 · Unnati Arts #01',
+  'Road to 100 · Client #01 On Board',
 ];
 
 const heroStagger = {
@@ -280,7 +280,7 @@ const Home = () => {
               >
                 <span className="w-2 h-2 rounded-full bg-amberbrand animate-pulse" />
                 <span className="text-xs font-mono font-bold">
-                  01 / 100 · Unnati Arts
+                  01 / 100 · Road to 100
                 </span>
               </motion.div>
             </motion.div>
@@ -361,7 +361,7 @@ const Home = () => {
                 I’m proud to start at one.
               </h2>
               <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
-                Unnati Arts is the first name on our Road to 100. I want to share why we’re counting from day one, and what I want every business owner to experience when they work with us.
+                Our first client is already on the Road to 100. I want to share why we’re counting from day one, and what I want every business owner to experience when they work with us.
               </p>
               <div className="pt-1">
                 <RouterLink to="/founder" className="btn-primary group">

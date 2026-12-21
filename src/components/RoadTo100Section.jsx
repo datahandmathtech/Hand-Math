@@ -11,8 +11,12 @@ const RoadTo100Section = ({
   ctaTo = '/founder#letter',
   ctaLabel = 'Read Rahul’s note',
   scrollToLetter = false,
+  showClientName = false,
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const firstClientLabel = showClientName
+    ? 'Unnati Arts'
+    : 'Client #01 · Marble & Stone';
 
   return (
     <section
@@ -51,8 +55,18 @@ const RoadTo100Section = ({
             </h2>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-              Our goal is to build 100 customised software solutions for 100 businesses across India. We’re proud to start with{' '}
-              <strong className="text-amberbrand font-semibold">Unnati Arts</strong>, our first client.
+              {showClientName ? (
+                <>
+                  Our goal is to build 100 customised software solutions for 100 businesses across India. We’re proud to start with{' '}
+                  <strong className="text-amberbrand font-semibold">Unnati Arts</strong>, our first client.
+                </>
+              ) : (
+                <>
+                  Our goal is to build 100 customised software solutions for 100 businesses across India. We’re proud to start with{' '}
+                  <strong className="text-amberbrand font-semibold">our first client</strong>{' '}
+                  in Marble &amp; Stone Manufacturing.
+                </>
+              )}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -94,7 +108,7 @@ const RoadTo100Section = ({
                     </span>
                     <span className="font-mono text-amberbrand">
                       {hoveredIndex === 0
-                        ? '#01 · Unnati Arts'
+                        ? `#01 · ${firstClientLabel}`
                         : hoveredIndex !== null
                           ? `#${String(hoveredIndex + 1).padStart(2, '0')} · Open slot`
                           : '01 / 100 Active'}
@@ -104,7 +118,7 @@ const RoadTo100Section = ({
                   <div
                     className="grid grid-cols-10 gap-2 p-4 rounded-2xl bg-navy-dark/70 border border-white/10"
                     role="img"
-                    aria-label="1 out of 100 clients onboarded: Unnati Arts is #01"
+                    aria-label="1 out of 100 clients onboarded"
                   >
                     {Array.from({ length: TOTAL_SLOTS }, (_, i) => {
                       const isFirst = i === 0;
@@ -129,7 +143,7 @@ const RoadTo100Section = ({
                           onBlur={() => setHoveredIndex(null)}
                           aria-label={
                             isFirst
-                              ? 'Client 01: Unnati Arts'
+                              ? `Client 01: ${firstClientLabel}`
                               : `Slot ${i + 1}: Open`
                           }
                           className={
@@ -174,7 +188,9 @@ const RoadTo100Section = ({
                     <span>
                       First onboarded:{' '}
                       <strong className="text-white">
-                        Unnati Arts · Marble &amp; Stone ERP
+                        {showClientName
+                          ? 'Unnati Arts · Marble & Stone ERP'
+                          : 'Marble & Stone ERP · Client #01'}
                       </strong>
                     </span>
                   </div>
