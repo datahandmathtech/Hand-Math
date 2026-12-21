@@ -400,40 +400,54 @@ const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {HOME_CAPABILITIES.map((cap, idx) => {
               const Icon = CAPABILITY_ICONS[cap.num] || Sparkles;
-              return (
-                <RouterLink key={cap.num} to={cap.to} className="block h-full">
-                  <SpotlightCard
-                    delay={idx * 0.06}
-                    className="h-full bg-offwhite border border-slate-200/80 hover:bg-white hover:border-electric/40 hover:shadow-[0_24px_50px_-16px_rgba(30,79,240,0.18)]"
-                  >
-                    <div className="h-full flex flex-col justify-between p-7 group">
-                      <div>
-                        <div className="flex items-center justify-between gap-4 mb-6">
-                          <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 text-electric flex items-center justify-center shadow-sm group-hover:bg-electric group-hover:text-white group-hover:border-electric group-hover:scale-110 transition-all duration-300">
-                            <Icon size={22} />
-                          </div>
-                          <span className="font-mono text-xs font-bold tracking-[0.2em] text-electric bg-electric-soft px-3 py-1 rounded-full">
-                            {cap.num}
-                          </span>
+              const cardContent = (
+                <SpotlightCard
+                  delay={idx * 0.06}
+                  className="h-full bg-offwhite border border-slate-200/80 hover:bg-white hover:border-electric/40 hover:shadow-[0_24px_50px_-16px_rgba(30,79,240,0.18)]"
+                >
+                  <div className="h-full flex flex-col justify-between p-7 group">
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-6">
+                        <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 text-electric flex items-center justify-center shadow-sm group-hover:bg-electric group-hover:text-white group-hover:border-electric group-hover:scale-110 transition-all duration-300">
+                          <Icon size={22} />
                         </div>
-
-                        <h3 className="text-2xl font-heading font-bold text-navy mb-3 group-hover:text-electric transition-colors">
-                          {cap.title}
-                        </h3>
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                          {cap.description}
-                        </p>
+                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-electric bg-electric-soft px-3 py-1 rounded-full">
+                          {cap.num}
+                        </span>
                       </div>
 
-                      <div className="pt-6 mt-6 border-t border-slate-200/70 flex items-center justify-between text-sm font-bold text-electric">
-                        <span>{cap.cta}</span>
-                        <ArrowUpRight
-                          size={17}
-                          className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
-                      </div>
+                      <h3 className="text-2xl font-heading font-bold text-navy mb-3 group-hover:text-electric transition-colors">
+                        {cap.title}
+                      </h3>
+                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        {cap.description}
+                      </p>
                     </div>
-                  </SpotlightCard>
+
+                    <div className="pt-6 mt-6 border-t border-slate-200/70 flex items-center justify-between text-sm font-bold text-electric">
+                      <span>{cap.cta}</span>
+                      <ArrowUpRight
+                        size={17}
+                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </div>
+                  </div>
+                </SpotlightCard>
+              );
+
+              return cap.href ? (
+                <a
+                  key={cap.num}
+                  href={cap.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block h-full"
+                >
+                  {cardContent}
+                </a>
+              ) : (
+                <RouterLink key={cap.num} to={cap.to} className="block h-full">
+                  {cardContent}
                 </RouterLink>
               );
             })}

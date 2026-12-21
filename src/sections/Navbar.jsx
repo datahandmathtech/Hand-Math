@@ -73,7 +73,7 @@ const Navbar = () => {
 
   const primaryLinks = [
     { name: 'Our work', path: '/work' },
-    { name: 'LogKaro', path: '/logkaro' },
+    { name: 'LogKaro', href: COMPANY_INFO.logkaroUrl, external: true },
     { name: 'Startups', path: '/startups' },
     { name: 'Founder’s Desk', path: '/founder' },
     { name: 'Our story', path: '/story' },
@@ -223,6 +223,22 @@ const Navbar = () => {
               </div>
 
               {primaryLinks.map((item) => {
+                if (item.external) {
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={closeAllMenus}
+                      className="px-3.5 py-2 rounded-full text-sm font-semibold text-navy/75 hover:text-navy hover:bg-slate-100/70 transition-colors inline-flex items-center gap-1 whitespace-nowrap"
+                    >
+                      <span>{item.name}</span>
+                      <ArrowUpRight size={14} className="opacity-60" />
+                    </a>
+                  );
+                }
+
                 const isActive = location.pathname === item.path;
                 return (
                   <RouterLink
@@ -351,21 +367,35 @@ const Navbar = () => {
 
                 {/* Primary Mobile Links */}
                 <div className="space-y-1">
-                  {primaryLinks.map((item) => (
-                    <RouterLink
-                      key={item.path}
-                      to={item.path}
-                      onClick={closeAllMenus}
-                      className={cn(
-                        'block py-2.5 px-2 rounded-xl text-base font-heading font-bold',
-                        location.pathname === item.path
-                          ? 'bg-electric-soft text-electric'
-                          : 'text-navy hover:bg-slate-50'
-                      )}
-                    >
-                      {item.name}
-                    </RouterLink>
-                  ))}
+                  {primaryLinks.map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={closeAllMenus}
+                        className="flex items-center justify-between py-2.5 px-2 rounded-xl text-base font-heading font-bold text-navy hover:bg-slate-50"
+                      >
+                        <span>{item.name}</span>
+                        <ArrowUpRight size={16} className="text-slate-400" />
+                      </a>
+                    ) : (
+                      <RouterLink
+                        key={item.path}
+                        to={item.path}
+                        onClick={closeAllMenus}
+                        className={cn(
+                          'block py-2.5 px-2 rounded-xl text-base font-heading font-bold',
+                          location.pathname === item.path
+                            ? 'bg-electric-soft text-electric'
+                            : 'text-navy hover:bg-slate-50'
+                        )}
+                      >
+                        {item.name}
+                      </RouterLink>
+                    )
+                  )}
 
                   <a
                     href={COMPANY_INFO.logkaroLoginUrl}

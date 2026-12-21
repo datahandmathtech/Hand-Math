@@ -92,7 +92,7 @@ export const HOME_CAPABILITIES = [
     description:
       'Explore the fleet operations product inspired by our founder’s taxi business.',
     cta: 'Explore LogKaro',
-    to: '/logkaro',
+    href: 'https://logkaro.com',
   },
   {
     num: '06',
@@ -622,7 +622,7 @@ export const INDUSTRIES_USE_CASES = [
     description:
       'Which vehicle earned the most after fuel and driver pay? Link trips to direct costs and collections.',
     cta: 'Explore LogKaro',
-    to: '/logkaro',
+    href: 'https://logkaro.com',
   },
   {
     num: '02',
@@ -738,8 +738,8 @@ export const WORK_PROJECTS = [
       'A booking changes hands between dispatch, the driver and billing. LogKaro connects the trip details so the owner can trace a balance back to its source.',
     behindWorkflow:
       'A ₹4,800 fare with ₹3,000 received leaves ₹1,800 due. In this example the trip can close while collection remains open.',
-    ctaLabel: 'Explore LogKaro',
-    to: '/logkaro',
+    ctaLabel: 'Visit LogKaro',
+    href: 'https://logkaro.com',
     secondaryCtaLabel: 'Login to LogKaro',
     secondaryHref: 'https://logkaro.com/login',
     mock: {

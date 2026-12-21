@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import {
   BrowserRouter as Router,
   Routes,
@@ -26,8 +26,14 @@ const Founder = lazy(() => import('./pages/Founder'));
 const Story = lazy(() => import('./pages/Story'));
 const Contact = lazy(() => import('./pages/Contact'));
 const WebsiteShowcase = lazy(() => import('./pages/WebsiteShowcase'));
-const LogKaro = lazy(() => import('./pages/LogKaro'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+
+function ExternalRedirect({ to }) {
+  useEffect(() => {
+    window.location.replace(to);
+  }, [to]);
+  return <LoadingScreen />;
+}
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -131,8 +137,11 @@ function AnimatedRoutes() {
             element={<Navigate to="/contact" replace />}
           />
 
-          {/* Flagship Product & Preserved Demo Showcase */}
-          <Route path="/logkaro" element={<LogKaro />} />
+          {/* Direct LogKaro Redirect & Preserved Demo Showcase */}
+          <Route
+            path="/logkaro"
+            element={<ExternalRedirect to="https://logkaro.com" />}
+          />
           <Route path="/website-demos" element={<WebsiteShowcase />} />
 
           <Route path="*" element={<NotFound />} />

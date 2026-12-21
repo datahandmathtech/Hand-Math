@@ -30,7 +30,7 @@ const FOOTER_COLUMNS = [
     title: 'Products & Work',
     links: [
       { label: 'Our work', to: '/work' },
-      { label: 'LogKaro', to: '/logkaro' },
+      { label: 'LogKaro', href: COMPANY_INFO.logkaroUrl, external: true },
       { label: 'LogKaro Login', href: COMPANY_INFO.logkaroLoginUrl, external: true },
       { label: 'Industries', to: '/industries' },
       { label: 'Build my software', to: '/build' },
